@@ -43,7 +43,7 @@
       <div class="hidden lg:flex items-center gap-4">
         <button
           class="contact-trigger text-xs font-semibold tracking-[0.12em] uppercase text-[#0ea5e9] border border-[#0ea5e9] px-4 py-2 hover:bg-[#0ea5e9] hover:text-white transition-colors duration-200 rounded-lg shadow-sm shadow-[#0ea5e9]/20">
-          Contact →
+          Contact
         </button>
       </div>
       <button class="mobile-menu-button lg:hidden flex flex-col gap-1.5 p-2" aria-label="Toggle menu">
@@ -66,8 +66,7 @@
       <a href="projects.html" class="text-4xl font-bold text-slate-300 hover:text-white transition-colors">Projects</a>
       <a href="team.html" class="text-4xl font-bold text-slate-300 hover:text-white transition-colors">Team</a>
       <button
-        class="contact-trigger text-4xl font-bold text-[#0ea5e9] hover:opacity-70 transition-opacity text-left">Contact
-        →</button>
+        class="contact-trigger text-4xl font-bold text-[#0ea5e9] hover:opacity-70 transition-opacity text-left">Contact</button>
     </div>
   </div>
 
@@ -152,12 +151,8 @@
           <div class="flex flex-wrap gap-4 md:justify-end shrink-0 pb-1">
             <a href="#stats-grid"
               class="inline-block bg-[#0ea5e9] text-white px-8 py-4 text-xs font-bold tracking-[0.15em] uppercase hover:bg-[#0284c7] transition-all duration-200 shadow-lg shadow-[#0ea5e9]/25 rounded-xl">
-              Impact Report ↓
+              Impact Report
             </a>
-            <button
-              class="contact-trigger inline-block border-2 border-[#0ea5e9] text-[#0ea5e9] px-8 py-4 text-xs font-bold tracking-[0.15em] uppercase hover:bg-[#0ea5e9] hover:text-white transition-all duration-200 rounded-xl shadow-lg shadow-[#0ea5e9]/20">
-              Get in Touch
-            </button>
           </div>
         </div>
       </div>
@@ -274,16 +269,14 @@
     </section>
 
     <!-- ═══════════════════════════════════════════ TIMELINE -->
-    <section class="border-t border-[--color-border] py-14 bg-[--color-ground-alt]"
+    <section class="border-t border-[--color-border] py-20 bg-[--color-ground-alt]"
       style="font-family: var(--font-display)">
       <div class="max-w-[1400px] mx-auto px-6 lg:px-12">
 
-        <div class="grid lg:grid-cols-12 gap-16 items-start">
-
-          <!-- Left sticky label -->
-          <div class="lg:col-span-3 lg:sticky lg:top-28 reveal">
-            <p class="text-xs md:text-sm font-bold font-mono tracking-[0.2em] uppercase text-[#0ea5e9] mb-4">TIMELINE
-            </p>
+        <!-- Section Header -->
+        <div class="reveal mb-12 flex flex-col md:flex-row md:items-end justify-between gap-6">
+          <div>
+            <p class="text-xs md:text-sm font-bold font-mono tracking-[0.2em] uppercase text-[#0ea5e9] mb-3">TIMELINE</p>
             <p style="
               font-size: clamp(2.1rem, 4.8vw, 3.4rem);
               line-height: 1.15;
@@ -299,146 +292,99 @@
             ">
               WHERE WE'VE BEEN.
             </p>
-            <div class="mt-8 w-10 h-px bg-[#0ea5e9]"></div>
-            <p class="text-sm text-[--color-ink-muted] leading-relaxed mt-6">
-              Six milestones across fifteen years that define who we are today.
+          </div>
+          <p class="text-sm text-[--color-ink-muted] max-w-sm leading-relaxed">
+            Six milestones across fifteen years that define who we are today.
+          </p>
+        </div>
+
+        <!-- 3x2 Milestones Grid -->
+        <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+
+          <!-- Milestone 1 -->
+          <div class="reveal p-8 rounded-2xl bg-[#0d1424]/90 border border-slate-700/60 hover:border-[#0ea5e9]/60 transition-colors group">
+            <div class="flex items-center justify-between gap-4 mb-5">
+              <span class="text-sm font-mono font-bold text-[#0ea5e9] tracking-widest">2009</span>
+              <span class="text-[10px] font-mono uppercase tracking-widest text-[#0ea5e9] border border-[#0ea5e9]/30 bg-[#0ea5e9]/10 px-2.5 py-1 rounded font-bold">Origin</span>
+            </div>
+            <h3 class="uppercase text-xl font-black text-white group-hover:text-[#0ea5e9] transition-colors mb-3 leading-tight">
+              FOUNDED
+            </h3>
+            <p class="text-sm text-slate-300 leading-relaxed">
+              ACM-VNIT established as the official student chapter at VNIT Nagpur, starting with a group of students committed to building a serious computing culture on campus.
             </p>
           </div>
 
-          <!-- Right timeline list -->
-          <div class="lg:col-span-8 lg:col-start-5">
-
-            <!-- Milestone 1 -->
-            <div class="reveal flex gap-8 lg:gap-12 py-10 border-b border-[--color-border] group">
-              <div class="shrink-0 w-14 lg:w-20 pt-1">
-                <span class="text-xs font-mono font-bold text-[#0ea5e9] tracking-widest">2009</span>
-              </div>
-              <div class="flex-1">
-                <div class="flex items-start gap-4 mb-3">
-                  <h3
-                    class="uppercase text-xl lg:text-2xl font-black text-[--color-ink] group-hover:text-[#0ea5e9] transition-colors leading-tight">
-                    FOUNDED
-                  </h3>
-                  <span
-                    class="shrink-0 mt-1 text-[10px] font-mono uppercase tracking-widest text-[#0ea5e9] border border-[#0ea5e9]/30 bg-[#0ea5e9]/10 px-2 py-0.5 font-bold">Origin</span>
-                </div>
-                <p class="text-sm text-[--color-ink-soft] leading-relaxed max-w-xl">
-                  ACM-VNIT established as the official student chapter at VNIT Nagpur, starting with a group of students
-                  committed to building a serious computing culture on campus.
-                </p>
-              </div>
+          <!-- Milestone 2 -->
+          <div class="reveal p-8 rounded-2xl bg-[#0d1424]/90 border border-slate-700/60 hover:border-[#0ea5e9]/60 transition-colors group" style="transition-delay: 0.05s;">
+            <div class="flex items-center justify-between gap-4 mb-5">
+              <span class="text-sm font-mono font-bold text-[#0ea5e9] tracking-widest">2015</span>
+              <span class="text-[10px] font-mono uppercase tracking-widest text-[#0ea5e9] border border-[#0ea5e9]/30 bg-[#0ea5e9]/10 px-2.5 py-1 rounded font-bold">Event</span>
             </div>
-
-            <!-- Milestone 2 -->
-            <div class="reveal flex gap-8 lg:gap-12 py-10 border-b border-[--color-border] group"
-              style="transition-delay: 0.07s;">
-              <div class="shrink-0 w-14 lg:w-20 pt-1">
-                <span class="text-xs font-mono font-bold text-[#0ea5e9] tracking-widest">2015</span>
-              </div>
-              <div class="flex-1">
-                <div class="flex items-start gap-4 mb-3">
-                  <h3
-                    class="uppercase text-xl lg:text-2xl font-black text-[--color-ink] group-hover:text-[#0ea5e9] transition-colors leading-tight">
-                    FIRST FLAGSHIP HACKATHON
-                  </h3>
-                  <span
-                    class="shrink-0 mt-1 text-[10px] font-mono uppercase tracking-widest text-[#0ea5e9] border border-[#0ea5e9]/30 bg-[#0ea5e9]/10 px-2 py-0.5 font-bold">Event</span>
-                </div>
-                <p class="text-sm text-[--color-ink-soft] leading-relaxed max-w-xl">
-                  Organized VNIT's first student-led 24-hour hackathon, which would lay the groundwork for our annual
-                  flagship hackathon (Insomnia), proving that students could run serious technical events.
-                </p>
-              </div>
-            </div>
-
-            <!-- Milestone 3 -->
-            <div class="reveal flex gap-8 lg:gap-12 py-10 border-b border-[--color-border] group"
-              style="transition-delay: 0.14s;">
-              <div class="shrink-0 w-14 lg:w-20 pt-1">
-                <span class="text-xs font-mono font-bold text-[#0ea5e9] tracking-widest">2018</span>
-              </div>
-              <div class="flex-1">
-                <div class="flex items-start gap-4 mb-3">
-                  <h3
-                    class="uppercase text-xl lg:text-2xl font-black text-[--color-ink] group-hover:text-[#0ea5e9] transition-colors leading-tight">
-                    ICPC QUALIFIERS
-                  </h3>
-                  <span
-                    class="shrink-0 mt-1 text-[10px] font-mono uppercase tracking-widest text-[#0ea5e9] border border-[#0ea5e9]/30 bg-[#0ea5e9]/10 px-2 py-0.5 font-bold">Competition</span>
-                </div>
-                <p class="text-sm text-[--color-ink-soft] leading-relaxed max-w-xl">
-                  ACM-VNIT teams qualified for ICPC Asia Regionals for the first time, a major milestone that put VNIT
-                  on the competitive programming map.
-                </p>
-              </div>
-            </div>
-
-            <!-- Milestone 4 -->
-            <div class="reveal flex gap-8 lg:gap-12 py-10 border-b border-[--color-border] group"
-              style="transition-delay: 0.21s;">
-              <div class="shrink-0 w-14 lg:w-20 pt-1">
-                <span class="text-xs font-mono font-bold text-[#0ea5e9] tracking-widest">2021</span>
-              </div>
-              <div class="flex-1">
-                <div class="flex items-start gap-4 mb-3">
-                  <h3
-                    class="uppercase text-xl lg:text-2xl font-black text-[--color-ink] group-hover:text-[#0ea5e9] transition-colors leading-tight">
-                    DEPLOYED CAMPUS TOOLS
-                  </h3>
-                  <span
-                    class="shrink-0 mt-1 text-[10px] font-mono uppercase tracking-widest text-[#0ea5e9] border border-[#0ea5e9]/30 bg-[#0ea5e9]/10 px-2 py-0.5 font-bold">Utility</span>
-                </div>
-                <p class="text-sm text-[--color-ink-soft] leading-relaxed max-w-xl">
-                  Launched multiple campus utility platforms and resource repositories, built by student teams,
-                  connecting thousands of active students with study guides and exam papers.
-                </p>
-              </div>
-            </div>
-
-            <!-- Milestone 5 -->
-            <div class="reveal flex gap-8 lg:gap-12 py-10 border-b border-[--color-border] group"
-              style="transition-delay: 0.28s;">
-              <div class="shrink-0 w-14 lg:w-20 pt-1">
-                <span class="text-xs font-mono font-bold text-[#0ea5e9] tracking-widest">2023</span>
-              </div>
-              <div class="flex-1">
-                <div class="flex items-start gap-4 mb-3">
-                  <h3
-                    class="uppercase text-xl lg:text-2xl font-black text-[--color-ink] group-hover:text-[#0ea5e9] transition-colors leading-tight">
-                    INSOMNIA HACKATHON SCALE
-                  </h3>
-                  <span
-                    class="shrink-0 mt-1 text-[10px] font-mono uppercase tracking-widest text-[#0ea5e9] border border-[#0ea5e9]/30 bg-[#0ea5e9]/10 px-2 py-0.5 font-bold">Growth</span>
-                </div>
-                <p class="text-sm text-[--color-ink-soft] leading-relaxed max-w-xl">
-                  Insomnia expanded to a national-scale hackathon, attracting over 1,500 builders and industry sponsors
-                  from top technical firms across India.
-                </p>
-              </div>
-            </div>
-
-            <!-- Milestone 6 -->
-            <div class="reveal flex gap-8 lg:gap-12 py-10 group" style="transition-delay: 0.35s;">
-              <div class="shrink-0 w-14 lg:w-20 pt-1">
-                <span class="text-xs font-mono font-bold text-[#0ea5e9] tracking-widest">2026</span>
-              </div>
-              <div class="flex-1">
-                <div class="flex items-start gap-4 mb-3">
-                  <h3
-                    class="uppercase text-xl lg:text-2xl font-black text-[--color-ink] group-hover:text-[#0ea5e9] transition-colors leading-tight">
-                    PRESENT DAY
-                  </h3>
-                  <span
-                    class="shrink-0 mt-1 text-[10px] font-mono uppercase tracking-widest text-[#0ea5e9] border border-[#0ea5e9]/30 bg-[#0ea5e9]/10 px-2 py-0.5 font-bold">Active</span>
-                </div>
-                <p class="text-sm text-[--color-ink-soft] leading-relaxed max-w-xl">
-                  Active across 8 technical domains with 120+ active builders, 45+ deployed projects, and a legacy of
-                  uninterrupted technical community building.
-                </p>
-              </div>
-            </div>
-
+            <h3 class="uppercase text-xl font-black text-white group-hover:text-[#0ea5e9] transition-colors mb-3 leading-tight">
+              FIRST FLAGSHIP HACKATHON
+            </h3>
+            <p class="text-sm text-slate-300 leading-relaxed">
+              Organized VNIT's first student-led 24-hour hackathon, which would lay the groundwork for our annual flagship hackathon (Insomnia), proving that students could run serious technical events.
+            </p>
           </div>
+
+          <!-- Milestone 3 -->
+          <div class="reveal p-8 rounded-2xl bg-[#0d1424]/90 border border-slate-700/60 hover:border-[#0ea5e9]/60 transition-colors group" style="transition-delay: 0.1s;">
+            <div class="flex items-center justify-between gap-4 mb-5">
+              <span class="text-sm font-mono font-bold text-[#0ea5e9] tracking-widest">2018</span>
+              <span class="text-[10px] font-mono uppercase tracking-widest text-[#0ea5e9] border border-[#0ea5e9]/30 bg-[#0ea5e9]/10 px-2.5 py-1 rounded font-bold">Competition</span>
+            </div>
+            <h3 class="uppercase text-xl font-black text-white group-hover:text-[#0ea5e9] transition-colors mb-3 leading-tight">
+              ICPC QUALIFIERS
+            </h3>
+            <p class="text-sm text-slate-300 leading-relaxed">
+              ACM-VNIT teams qualified for ICPC Asia Regionals for the first time, a major milestone that put VNIT on the competitive programming map.
+            </p>
+          </div>
+
+          <!-- Milestone 4 -->
+          <div class="reveal p-8 rounded-2xl bg-[#0d1424]/90 border border-slate-700/60 hover:border-[#0ea5e9]/60 transition-colors group" style="transition-delay: 0.15s;">
+            <div class="flex items-center justify-between gap-4 mb-5">
+              <span class="text-sm font-mono font-bold text-[#0ea5e9] tracking-widest">2021</span>
+              <span class="text-[10px] font-mono uppercase tracking-widest text-[#0ea5e9] border border-[#0ea5e9]/30 bg-[#0ea5e9]/10 px-2.5 py-1 rounded font-bold">Utility</span>
+            </div>
+            <h3 class="uppercase text-xl font-black text-white group-hover:text-[#0ea5e9] transition-colors mb-3 leading-tight">
+              DEPLOYED CAMPUS TOOLS
+            </h3>
+            <p class="text-sm text-slate-300 leading-relaxed">
+              Launched multiple campus utility platforms and resource repositories, built by student teams, connecting thousands of active students with study guides and exam papers.
+            </p>
+          </div>
+
+          <!-- Milestone 5 -->
+          <div class="reveal p-8 rounded-2xl bg-[#0d1424]/90 border border-slate-700/60 hover:border-[#0ea5e9]/60 transition-colors group" style="transition-delay: 0.2s;">
+            <div class="flex items-center justify-between gap-4 mb-5">
+              <span class="text-sm font-mono font-bold text-[#0ea5e9] tracking-widest">2023</span>
+              <span class="text-[10px] font-mono uppercase tracking-widest text-[#0ea5e9] border border-[#0ea5e9]/30 bg-[#0ea5e9]/10 px-2.5 py-1 rounded font-bold">Growth</span>
+            </div>
+            <h3 class="uppercase text-xl font-black text-white group-hover:text-[#0ea5e9] transition-colors mb-3 leading-tight">
+              INSOMNIA HACKATHON SCALE
+            </h3>
+            <p class="text-sm text-slate-300 leading-relaxed">
+              Insomnia expanded to a national-scale hackathon, attracting over 1,500 builders and industry sponsors from top technical firms across India.
+            </p>
+          </div>
+
+          <!-- Milestone 6 -->
+          <div class="reveal p-8 rounded-2xl bg-[#0d1424]/90 border border-slate-700/60 hover:border-[#0ea5e9]/60 transition-colors group" style="transition-delay: 0.25s;">
+            <div class="flex items-center justify-between gap-4 mb-5">
+              <span class="text-sm font-mono font-bold text-[#0ea5e9] tracking-widest">2026</span>
+              <span class="text-[10px] font-mono uppercase tracking-widest text-[#0ea5e9] border border-[#0ea5e9]/30 bg-[#0ea5e9]/10 px-2.5 py-1 rounded font-bold">Active</span>
+            </div>
+            <h3 class="uppercase text-xl font-black text-white group-hover:text-[#0ea5e9] transition-colors mb-3 leading-tight">
+              PRESENT DAY
+            </h3>
+            <p class="text-sm text-slate-300 leading-relaxed">
+              Active across 8 technical domains with 120+ active builders, 45+ deployed projects, and a legacy of uninterrupted technical community building.
+            </p>
+          </div>
+
         </div>
       </div>
     </section>
@@ -526,7 +472,7 @@
           <div class="flex flex-wrap gap-4">
             <a href="events.html"
               class="bg-[#0ea5e9] text-white px-7 py-3.5 text-xs font-bold tracking-[0.15em] uppercase hover:bg-[#0284c7] transition-all duration-200 shadow-lg shadow-[#0ea5e9]/25 rounded-xl">
-              All events →
+              All events
             </a>
             <a href="projects.html"
               class="border border-[--color-border] text-[--color-ink] px-7 py-3.5 text-xs font-bold tracking-[0.15em] uppercase hover:border-[#0ea5e9] hover:text-[#0ea5e9] transition-colors rounded-xl">
@@ -699,7 +645,7 @@
           </div>
           <button type="submit"
             class="bg-[#0ea5e9] text-white px-6 py-3.5 text-xs font-semibold tracking-[0.15em] uppercase hover:bg-[#0284c7] transition-colors rounded-lg shadow-lg shadow-[#0ea5e9]/25">Send
-            Message →</button>
+            Message</button>
         </form>
         <div class="border-t border-[--color-border] pt-8 flex flex-col gap-6">
           <div>

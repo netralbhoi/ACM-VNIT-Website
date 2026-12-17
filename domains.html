@@ -46,7 +46,7 @@
       <div class="hidden lg:flex items-center gap-4">
         <button
           class="contact-trigger text-xs font-semibold tracking-[0.12em] uppercase text-[#0ea5e9] border border-[#0ea5e9] px-4 py-2 hover:bg-[#0ea5e9] hover:text-white transition-colors duration-200 rounded-lg shadow-sm shadow-[#0ea5e9]/20">
-          Contact →
+          Contact
         </button>
       </div>
 
@@ -71,7 +71,7 @@
       <a href="projects.html" class="text-4xl font-bold text-slate-300 hover:text-white transition-colors">Projects</a>
       <a href="team.html" class="text-4xl font-bold text-slate-300 hover:text-white transition-colors">Team</a>
       <button class="contact-trigger text-4xl font-bold text-[#0ea5e9] hover:opacity-70 transition-opacity text-left">
-        Contact →
+        Contact
       </button>
     </div>
   </div>
@@ -152,11 +152,8 @@
 
           <div class="flex flex-wrap gap-4 md:justify-end shrink-0 pb-1">
             <a href="#domains-list" class="inline-block bg-[#0ea5e9] text-white px-8 py-4 text-xs font-bold tracking-[0.15em] uppercase hover:bg-[#0284c7] transition-all duration-200 shadow-lg shadow-[#0ea5e9]/25 rounded-lg border border-[#0ea5e9]/40">
-              Explore Domains ↓
+              Explore Domains
             </a>
-            <button class="contact-trigger inline-block border-2 border-[#0ea5e9] text-[#0ea5e9] px-8 py-4 text-xs font-bold tracking-[0.15em] uppercase hover:bg-[#0ea5e9] hover:text-white transition-all duration-200 shadow-lg shadow-[#0ea5e9]/20 rounded-lg">
-              Get in Touch
-            </button>
           </div>
         </div>
       </div>
@@ -191,19 +188,19 @@
       </div>
     </div>
 
-    <!-- RETRIEVED ORIGINAL INTERACTIVE SPLIT-PANE DOMAINS SECTION -->
-    <section id="domains-list" class="relative border-t border-[#1e293b] py-20 lg:py-28 bg-[#080d1a]" style="font-family: var(--font-display)">
+    <!-- DOMAINS SECTION -->
+    <section id="domains-list" class="relative border-t border-[#1e293b] py-20 lg:py-28 overflow-hidden bg-[#080d1a]" style="font-family: var(--font-display)">
       <!-- Background Translucent Overlay -->
       <div class="absolute inset-0 pointer-events-none z-0"
         style="background-image: url('images/about-bg.jpg'); background-attachment: fixed; background-size: cover; background-position: center; opacity: 0.25;">
       </div>
-      <div class="absolute inset-0 pointer-events-none z-0 bg-gradient-to-b from-[#080d1a]/95 via-[#080d1a]/85 to-[#080d1a]/95">
+      <div class="absolute inset-0 pointer-events-none z-0 bg-gradient-to-r from-[#080d1a]/95 via-[#080d1a]/85 to-[#080d1a]/70">
       </div>
 
       <div class="max-w-[1400px] mx-auto px-6 lg:px-12 relative z-10">
-        
+
         <!-- Section Header -->
-        <div class="reveal mb-14 flex flex-col md:flex-row md:items-end justify-between gap-6">
+        <div class="reveal mb-10 flex flex-col md:flex-row md:items-end justify-between gap-6">
           <div>
             <p class="text-xs md:text-sm font-bold font-mono tracking-[0.2em] uppercase text-[#0ea5e9] mb-3">03 / SPECIALIZATIONS</p>
             <p style="
@@ -225,148 +222,162 @@
           <p class="text-xs font-mono text-slate-400 tracking-widest font-bold uppercase">05 ACTIVE DOMAINS</p>
         </div>
 
-        <!-- Interactive Split Grid Layout (Left: 7 cols list, Right: 5 cols sticky detail pane) -->
-        <div class="grid lg:grid-cols-12 gap-8 items-start">
+        <!-- 5 Domains Grid -->
+        <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-4">
+          <!-- Domain 1 -->
+          <div class="reveal-left">
+            <div
+              class="group relative overflow-hidden flex flex-col justify-between p-6 h-full min-h-[270px] border border-[#1e293b] bg-[#0d1424] rounded-xl hover:border-[#0ea5e9] transition-all duration-300">
+              <div class="absolute inset-0 pointer-events-none z-0 overflow-hidden">
+                <img src="images/cp-dsa-cd-bluish.png" alt="CP &amp; DSA Background"
+                  class="w-full h-full object-cover opacity-50 group-hover:opacity-75 group-hover:scale-105 transition-all duration-500">
+                <div class="absolute inset-0 bg-gradient-to-t from-[#0d1424] via-[#0d1424]/75 group-hover:via-[#0d1424]/90 to-transparent transition-colors duration-300"></div>
+              </div>
 
-          <!-- Left Interactive List (7 cols) -->
-          <div class="lg:col-span-7 flex flex-col divide-y divide-[#1e293b]">
-
-            <!-- Domain 01 -->
-            <div class="reveal">
-              <button class="domain-item w-full text-left group flex items-center gap-6 py-8 pr-6 rounded-2xl transition-all duration-300 hover:bg-[#121a2d] px-4 border border-transparent hover:border-slate-700/60"
-                data-id="01"
-                data-name="CP & DSA"
-                data-desc="Sharpening algorithmic thinking through coding contests, complex data structures, optimization techniques, and high-performance problem solving under time constraints."
-                data-tags="C++, Codeforces, LeetCode, DSA, ICPC, Graph Algorithms">
-                <span class="domain-id-text text-xs font-mono font-bold w-8 shrink-0 text-slate-400 group-hover:text-[#0ea5e9] transition-colors">01</span>
-                <div class="flex-1 min-w-0">
-                  <div class="flex items-center gap-3 mb-1">
-                    <p class="domain-name-text font-black leading-tight transition-colors text-white group-hover:text-[#0ea5e9]" style="font-size: clamp(1.35rem, 2.5vw, 2.1rem);">
-                      CP &amp; DSA
-                    </p>
-                    <span class="text-[10px] font-mono font-bold px-2 py-0.5 border border-[#0ea5e9]/40 text-[#0ea5e9] bg-[#0ea5e9]/10 rounded">Algorithms</span>
-                  </div>
-                  <p class="text-xs font-mono text-slate-400 group-hover:text-slate-300 transition-colors">C++ · Codeforces · LeetCode · DSA · ICPC</p>
-                </div>
-                <span class="domain-arrow text-xl text-slate-400 opacity-0 group-hover:opacity-100 group-hover:text-[#0ea5e9] transition-all group-hover:translate-x-1 shrink-0">→</span>
-              </button>
-            </div>
-
-            <!-- Domain 02 -->
-            <div class="reveal" style="transition-delay: 0.05s;">
-              <button class="domain-item w-full text-left group flex items-center gap-6 py-8 pr-6 rounded-2xl transition-all duration-300 hover:bg-[#121a2d] px-4 border border-transparent hover:border-slate-700/60"
-                data-id="02"
-                data-name="AI / ML"
-                data-desc="Developing intelligent systems through deep neural networks, computer vision, natural language processing, and cutting-edge machine learning research."
-                data-tags="PyTorch, TensorFlow, Python, Pandas, Computer Vision, LLMs">
-                <span class="domain-id-text text-xs font-mono font-bold w-8 shrink-0 text-slate-400 group-hover:text-[#a78bfa] transition-colors">02</span>
-                <div class="flex-1 min-w-0">
-                  <div class="flex items-center gap-3 mb-1">
-                    <p class="domain-name-text font-black leading-tight transition-colors text-white group-hover:text-[#a78bfa]" style="font-size: clamp(1.35rem, 2.5vw, 2.1rem);">
-                      AI / ML
-                    </p>
-                    <span class="text-[10px] font-mono font-bold px-2 py-0.5 border border-[#a78bfa]/40 text-[#a78bfa] bg-[#a78bfa]/10 rounded">Neural Networks</span>
-                  </div>
-                  <p class="text-xs font-mono text-slate-400 group-hover:text-slate-300 transition-colors">PyTorch · TensorFlow · Python · LLMs</p>
-                </div>
-                <span class="domain-arrow text-xl text-slate-400 opacity-0 group-hover:opacity-100 group-hover:text-[#a78bfa] transition-all group-hover:translate-x-1 shrink-0">→</span>
-              </button>
-            </div>
-
-            <!-- Domain 03 -->
-            <div class="reveal" style="transition-delay: 0.1s;">
-              <button class="domain-item w-full text-left group flex items-center gap-6 py-8 pr-6 rounded-2xl transition-all duration-300 hover:bg-[#121a2d] px-4 border border-transparent hover:border-slate-700/60"
-                data-id="03"
-                data-name="Web Dev"
-                data-desc="Building the foundational fabric of the modern web using robust full-stack frameworks, reactive interfaces, and scalable backend microservice architectures."
-                data-tags="Next.js, Node.js, GoLang, PostgreSQL, TailwindCSS, GraphQL">
-                <span class="domain-id-text text-xs font-mono font-bold w-8 shrink-0 text-slate-400 group-hover:text-[#34d399] transition-colors">03</span>
-                <div class="flex-1 min-w-0">
-                  <div class="flex items-center gap-3 mb-1">
-                    <p class="domain-name-text font-black leading-tight transition-colors text-white group-hover:text-[#34d399]" style="font-size: clamp(1.35rem, 2.5vw, 2.1rem);">
-                      Web Dev
-                    </p>
-                    <span class="text-[10px] font-mono font-bold px-2 py-0.5 border border-[#34d399]/40 text-[#34d399] bg-[#34d399]/10 rounded">Full-Stack</span>
-                  </div>
-                  <p class="text-xs font-mono text-slate-400 group-hover:text-slate-300 transition-colors">Next.js · GoLang · Node.js · PostgreSQL</p>
-                </div>
-                <span class="domain-arrow text-xl text-slate-400 opacity-0 group-hover:opacity-100 group-hover:text-[#34d399] transition-all group-hover:translate-x-1 shrink-0">→</span>
-              </button>
-            </div>
-
-            <!-- Domain 04 -->
-            <div class="reveal" style="transition-delay: 0.15s;">
-              <button class="domain-item w-full text-left group flex items-center gap-6 py-8 pr-6 rounded-2xl transition-all duration-300 hover:bg-[#121a2d] px-4 border border-transparent hover:border-slate-700/60"
-                data-id="04"
-                data-name="App Dev"
-                data-desc="Engineering seamless mobile experiences across iOS and Android with high-performance native code and reactive cross-platform framework architectures."
-                data-tags="Flutter, React Native, SwiftUI, Kotlin, Android Studio">
-                <span class="domain-id-text text-xs font-mono font-bold w-8 shrink-0 text-slate-400 group-hover:text-[#fb923c] transition-colors">04</span>
-                <div class="flex-1 min-w-0">
-                  <div class="flex items-center gap-3 mb-1">
-                    <p class="domain-name-text font-black leading-tight transition-colors text-white group-hover:text-[#fb923c]" style="font-size: clamp(1.35rem, 2.5vw, 2.1rem);">
-                      App Dev
-                    </p>
-                    <span class="text-[10px] font-mono font-bold px-2 py-0.5 border border-[#fb923c]/40 text-[#fb923c] bg-[#fb923c]/10 rounded">Mobile</span>
-                  </div>
-                  <p class="text-xs font-mono text-slate-400 group-hover:text-slate-300 transition-colors">Flutter · React Native · SwiftUI · Kotlin</p>
-                </div>
-                <span class="domain-arrow text-xl text-slate-400 opacity-0 group-hover:opacity-100 group-hover:text-[#fb923c] transition-all group-hover:translate-x-1 shrink-0">→</span>
-              </button>
-            </div>
-
-            <!-- Domain 05 -->
-            <div class="reveal" style="transition-delay: 0.2s;">
-              <button class="domain-item w-full text-left group flex items-center gap-6 py-8 pr-6 rounded-2xl transition-all duration-300 hover:bg-[#121a2d] px-4 border border-transparent hover:border-slate-700/60"
-                data-id="05"
-                data-name="Design"
-                data-desc="The visual blueprint. Crafting user-centered interfaces, design systems, 3D graphics, and product ergonomics that marry modern aesthetics with purpose."
-                data-tags="Figma, After Effects, Blender, UI/UX, Motion Graphics">
-                <span class="domain-id-text text-xs font-mono font-bold w-8 shrink-0 text-slate-400 group-hover:text-[#e879f9] transition-colors">05</span>
-                <div class="flex-1 min-w-0">
-                  <div class="flex items-center gap-3 mb-1">
-                    <p class="domain-name-text font-black leading-tight transition-colors text-white group-hover:text-[#e879f9]" style="font-size: clamp(1.35rem, 2.5vw, 2.1rem);">
-                      Design
-                    </p>
-                    <span class="text-[10px] font-mono font-bold px-2 py-0.5 border border-[#e879f9]/40 text-[#e879f9] bg-[#e879f9]/10 rounded">UI / UX</span>
-                  </div>
-                  <p class="text-xs font-mono text-slate-400 group-hover:text-slate-300 transition-colors">Figma · After Effects · Blender · UI/UX</p>
-                </div>
-                <span class="domain-arrow text-xl text-slate-400 opacity-0 group-hover:opacity-100 group-hover:text-[#e879f9] transition-all group-hover:translate-x-1 shrink-0">→</span>
-              </button>
-            </div>
-
-          </div><!-- /left list -->
-
-          <!-- Right Detail Panel (5 cols sticky desktop pane) -->
-          <div class="hidden lg:flex lg:col-span-5 sticky top-24 h-[calc(100vh-8rem)] flex-col">
-            <div id="domain-detail-pane" class="flex-1 overflow-y-auto p-10 bg-[#0d1424]/95 backdrop-blur-md border border-slate-700/60 rounded-3xl shadow-2xl relative overflow-hidden">
-              <!-- Glow Background Accents -->
-              <div class="absolute -top-20 -right-20 w-64 h-64 bg-[#0ea5e9]/15 rounded-full blur-3xl pointer-events-none"></div>
-
-              <!-- Default Initial Pane Content -->
-              <div class="flex flex-col justify-center h-full relative z-10">
-                <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-mono font-bold tracking-widest text-[#0ea5e9] bg-[#0ea5e9]/10 border border-[#0ea5e9]/30 uppercase mb-6 w-max">
-                  Interactive Showcase
-                </span>
-                <h3 class="text-3xl font-black text-white leading-tight mb-4 uppercase">
-                  HOVER A DOMAIN<br>TO EXPLORE.
+              <div class="relative z-10 flex items-center justify-between">
+                <span
+                  class="text-xs font-mono font-bold text-[#0ea5e9] px-2 py-0.5 rounded bg-[#0ea5e9]/10 border border-[#0ea5e9]/20">01</span>
+                <span class="text-xs font-mono text-[#0ea5e9] group-hover:translate-x-1 transition-all">→</span>
+              </div>
+              <div class="relative z-10 flex-1 flex flex-col justify-center my-3">
+                <h3
+                  class="font-black text-white text-2xl lg:text-3xl group-hover:text-lg lg:group-hover:text-xl leading-snug group-hover:text-[#0ea5e9] transition-all duration-300">
+                  CP &amp; DSA
                 </h3>
-                <p class="text-sm text-slate-300 leading-relaxed mb-8 font-medium">
-                  Move your cursor over any domain on the left list to inspect specialized topics, toolstacks, and description details.
+                <p class="text-xs text-slate-300 leading-relaxed font-medium max-h-0 opacity-0 overflow-hidden group-hover:max-h-40 group-hover:opacity-100 group-hover:mt-2 transition-all duration-300">
+                  Sharpening algorithmic thinking through ICPC-style contests, advanced data structures, graph theory, and high-speed problem solving.
                 </p>
-                <div class="w-12 h-px bg-slate-700 mb-8"></div>
-                <div class="flex flex-col gap-3 text-xs font-mono text-slate-400">
-                  <div class="flex items-center gap-3"><span class="w-2 h-2 rounded-full bg-[#0ea5e9]"></span>01 / CP &amp; DSA</div>
-                  <div class="flex items-center gap-3"><span class="w-2 h-2 rounded-full bg-[#a78bfa]"></span>02 / AI &amp; ML</div>
-                  <div class="flex items-center gap-3"><span class="w-2 h-2 rounded-full bg-[#34d399]"></span>03 / Web Dev</div>
-                  <div class="flex items-center gap-3"><span class="w-2 h-2 rounded-full bg-[#fb923c]"></span>04 / App Dev</div>
-                  <div class="flex items-center gap-3"><span class="w-2 h-2 rounded-full bg-[#e879f9]"></span>05 / Design</div>
-                </div>
+              </div>
+              <div class="relative z-10 pt-3 border-t border-[#1e293b]">
+                <span class="text-[10px] font-mono uppercase tracking-widest text-[#0ea5e9] font-bold">Algorithms ·
+                  ICPC</span>
               </div>
             </div>
           </div>
 
+          <!-- Domain 2 -->
+          <div class="reveal-left" style="transition-delay: 0.08s;">
+            <div
+              class="group relative overflow-hidden flex flex-col justify-between p-6 h-full min-h-[270px] border border-[#1e293b] bg-[#0d1424] rounded-xl hover:border-[#a78bfa] transition-all duration-300">
+              <div class="absolute inset-0 pointer-events-none z-0 overflow-hidden">
+                <img src="images/ai-ml-bg-bluish.png" alt="AI &amp; ML Background"
+                  class="w-full h-full object-cover opacity-50 group-hover:opacity-75 group-hover:scale-105 transition-all duration-500">
+                <div class="absolute inset-0 bg-gradient-to-t from-[#0d1424] via-[#0d1424]/75 group-hover:via-[#0d1424]/90 to-transparent transition-colors duration-300"></div>
+              </div>
+
+              <div class="relative z-10 flex items-center justify-between">
+                <span
+                  class="text-xs font-mono font-bold text-[#a78bfa] px-2 py-0.5 rounded bg-[#a78bfa]/10 border border-[#a78bfa]/20">02</span>
+                <span class="text-xs font-mono text-[#a78bfa] group-hover:translate-x-1 transition-all">→</span>
+              </div>
+              <div class="relative z-10 flex-1 flex flex-col justify-center my-3">
+                <h3
+                  class="font-black text-white text-2xl lg:text-3xl group-hover:text-lg lg:group-hover:text-xl leading-snug group-hover:text-[#a78bfa] transition-all duration-300">
+                  AI &amp; ML
+                </h3>
+                <p class="text-xs text-slate-300 leading-relaxed font-medium max-h-0 opacity-0 overflow-hidden group-hover:max-h-40 group-hover:opacity-100 group-hover:mt-2 transition-all duration-300">
+                  Building intelligent systems with deep neural networks, computer vision, natural language processing, and applied machine learning research.
+                </p>
+              </div>
+              <div class="relative z-10 pt-3 border-t border-[#1e293b]">
+                <span class="text-[10px] font-mono uppercase tracking-widest text-[#a78bfa] font-bold">PyTorch ·
+                  Models</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Domain 3 -->
+          <div class="reveal-right" style="transition-delay: 0.08s;">
+            <div
+              class="group relative overflow-hidden flex flex-col justify-between p-6 h-full min-h-[270px] border border-[#1e293b] bg-[#0d1424] rounded-xl hover:border-[#34d399] transition-all duration-300">
+              <div class="absolute inset-0 pointer-events-none z-0 overflow-hidden">
+                <img src="images/web-dev-bg-bluish.png" alt="Web Dev Background"
+                  class="w-full h-full object-cover opacity-50 group-hover:opacity-75 group-hover:scale-105 transition-all duration-500">
+                <div class="absolute inset-0 bg-gradient-to-t from-[#0d1424] via-[#0d1424]/75 group-hover:via-[#0d1424]/90 to-transparent transition-colors duration-300"></div>
+              </div>
+
+              <div class="relative z-10 flex items-center justify-between">
+                <span
+                  class="text-xs font-mono font-bold text-[#34d399] px-2 py-0.5 rounded bg-[#34d399]/10 border border-[#34d399]/20">03</span>
+                <span class="text-xs font-mono text-[#34d399] group-hover:translate-x-1 transition-all">→</span>
+              </div>
+              <div class="relative z-10 flex-1 flex flex-col justify-center my-3">
+                <h3
+                  class="font-black text-white text-2xl lg:text-3xl group-hover:text-lg lg:group-hover:text-xl leading-snug group-hover:text-[#34d399] transition-all duration-300">
+                  Web Dev
+                </h3>
+                <p class="text-xs text-slate-300 leading-relaxed font-medium max-h-0 opacity-0 overflow-hidden group-hover:max-h-40 group-hover:opacity-100 group-hover:mt-2 transition-all duration-300">
+                  Engineering modern full-stack web applications with reactive frontends, scalable APIs, databases, and cloud-native architectures.
+                </p>
+              </div>
+              <div class="relative z-10 pt-3 border-t border-[#1e293b]">
+                <span class="text-[10px] font-mono uppercase tracking-widest text-[#34d399] font-bold">Full-Stack ·
+                  Web</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Domain 4 -->
+          <div class="reveal-right" style="transition-delay: 0.16s;">
+            <div
+              class="group relative overflow-hidden flex flex-col justify-between p-6 h-full min-h-[270px] border border-[#1e293b] bg-[#0d1424] rounded-xl hover:border-[#fb923c] transition-all duration-300">
+              <div class="absolute inset-0 pointer-events-none z-0 overflow-hidden">
+                <img src="images/app-dev-bg-bluish.png" alt="App Dev Background"
+                  class="w-full h-full object-cover opacity-50 group-hover:opacity-75 group-hover:scale-105 transition-all duration-500">
+                <div class="absolute inset-0 bg-gradient-to-t from-[#0d1424] via-[#0d1424]/75 group-hover:via-[#0d1424]/90 to-transparent transition-colors duration-300"></div>
+              </div>
+
+              <div class="relative z-10 flex items-center justify-between">
+                <span
+                  class="text-xs font-mono font-bold text-[#fb923c] px-2 py-0.5 rounded bg-[#fb923c]/10 border border-[#fb923c]/20">04</span>
+                <span class="text-xs font-mono text-[#fb923c] group-hover:translate-x-1 transition-all">→</span>
+              </div>
+              <div class="relative z-10 flex-1 flex flex-col justify-center my-3">
+                <h3
+                  class="font-black text-white text-2xl lg:text-3xl group-hover:text-lg lg:group-hover:text-xl leading-snug group-hover:text-[#fb923c] transition-all duration-300">
+                  App Dev
+                </h3>
+                <p class="text-xs text-slate-300 leading-relaxed font-medium max-h-0 opacity-0 overflow-hidden group-hover:max-h-40 group-hover:opacity-100 group-hover:mt-2 transition-all duration-300">
+                  Crafting fast, intuitive mobile experiences for iOS and Android using native toolkits and cross-platform frameworks like Flutter.
+                </p>
+              </div>
+              <div class="relative z-10 pt-3 border-t border-[#1e293b]">
+                <span class="text-[10px] font-mono uppercase tracking-widest text-[#fb923c] font-bold">Flutter · iOS ·
+                  Android</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Domain 5 -->
+          <div class="reveal-right" style="transition-delay: 0.2s;">
+            <div
+              class="group relative overflow-hidden flex flex-col justify-between p-6 h-full min-h-[270px] border border-[#1e293b] bg-[#0d1424] rounded-xl hover:border-[#e879f9] transition-all duration-300">
+              <div class="absolute inset-0 pointer-events-none z-0 overflow-hidden">
+                <img src="images/design-bg-bluish.png" alt="Design Background"
+                  class="w-full h-full object-cover opacity-50 group-hover:opacity-75 group-hover:scale-105 transition-all duration-500">
+                <div class="absolute inset-0 bg-gradient-to-t from-[#0d1424] via-[#0d1424]/75 group-hover:via-[#0d1424]/90 to-transparent transition-colors duration-300"></div>
+              </div>
+
+              <div class="relative z-10 flex items-center justify-between">
+                <span
+                  class="text-xs font-mono font-bold text-[#e879f9] px-2 py-0.5 rounded bg-[#e879f9]/10 border border-[#e879f9]/20">05</span>
+                <span class="text-xs font-mono text-[#e879f9] group-hover:translate-x-1 transition-all">→</span>
+              </div>
+              <div class="relative z-10 flex-1 flex flex-col justify-center my-3">
+                <h3
+                  class="font-black text-white text-2xl lg:text-3xl group-hover:text-lg lg:group-hover:text-xl leading-snug group-hover:text-[#e879f9] transition-all duration-300">
+                  Design
+                </h3>
+                <p class="text-xs text-slate-300 leading-relaxed font-medium max-h-0 opacity-0 overflow-hidden group-hover:max-h-40 group-hover:opacity-100 group-hover:mt-2 transition-all duration-300">
+                  Shaping user-centered digital products through UI/UX research, cohesive design systems, motion graphics, and interactive prototyping.
+                </p>
+              </div>
+              <div class="relative z-10 pt-3 border-t border-[#1e293b]">
+                <span class="text-[10px] font-mono uppercase tracking-widest text-[#e879f9] font-bold">UI/UX ·
+                  Figma</span>
+              </div>
+            </div>
+          </div>
         </div>
       </div>
     </section>
@@ -444,7 +455,7 @@
           <div class="flex flex-wrap gap-4">
             <a href="projects.html"
               class="bg-[#0ea5e9] text-white px-7 py-3.5 rounded-xl text-xs font-bold tracking-[0.15em] uppercase hover:bg-[#0284c7] transition-colors shadow-lg shadow-[#0ea5e9]/25">
-              Projects →
+              Projects
             </a>
             <a href="events.html"
               class="border border-slate-700 text-slate-300 px-7 py-3.5 rounded-xl text-xs font-bold tracking-[0.15em] uppercase hover:border-[#0ea5e9] hover:text-[#0ea5e9] transition-colors">
@@ -607,7 +618,7 @@
           </div>
           <button type="submit"
             class="bg-[#0ea5e9] text-white px-6 py-3.5 text-xs font-semibold tracking-[0.15em] uppercase hover:bg-[#0284c7] transition-colors rounded-lg shadow-lg shadow-[#0ea5e9]/20">
-            Send Message →
+            Send Message
           </button>
         </form>
 

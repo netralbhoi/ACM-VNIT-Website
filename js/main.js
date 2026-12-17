@@ -12,34 +12,36 @@ function initMainApp() {
   const hamburgerLines = document.querySelectorAll(".hamburger-line");
 
   if (mobileMenuButton && mobileMenuOverlay) {
+    const closeMobileMenu = () => {
+      mobileMenuOverlay.classList.remove("opacity-100", "pointer-events-auto", "is-open");
+      mobileMenuOverlay.classList.add("opacity-0", "pointer-events-none");
+      hamburgerLines[0].classList.remove("rotate-45", "translate-y-[7px]");
+      hamburgerLines[1].classList.remove("opacity-0");
+      hamburgerLines[2].classList.remove("-rotate-45", "-translate-y-[7px]");
+      document.body.style.overflow = "";
+    };
+
+    const openMobileMenu = () => {
+      mobileMenuOverlay.classList.remove("opacity-0", "pointer-events-none");
+      mobileMenuOverlay.classList.add("opacity-100", "pointer-events-auto", "is-open");
+      hamburgerLines[0].classList.add("rotate-45", "translate-y-[7px]");
+      hamburgerLines[1].classList.add("opacity-0");
+      hamburgerLines[2].classList.add("-rotate-45", "-translate-y-[7px]");
+      document.body.style.overflow = "hidden";
+    };
+
     mobileMenuButton.addEventListener("click", () => {
       const isOpen = mobileMenuOverlay.classList.contains("opacity-100");
       if (isOpen) {
-        // Close menu
-        mobileMenuOverlay.classList.remove("opacity-100", "pointer-events-auto");
-        mobileMenuOverlay.classList.add("opacity-0", "pointer-events-none");
-        hamburgerLines[0].classList.remove("rotate-45", "translate-y-[7px]");
-        hamburgerLines[1].classList.remove("opacity-0");
-        hamburgerLines[2].classList.remove("-rotate-45", "-translate-y-[7px]");
+        closeMobileMenu();
       } else {
-        // Open menu
-        mobileMenuOverlay.classList.remove("opacity-0", "pointer-events-none");
-        mobileMenuOverlay.classList.add("opacity-100", "pointer-events-auto");
-        hamburgerLines[0].classList.add("rotate-45", "translate-y-[7px]");
-        hamburgerLines[1].classList.add("opacity-0");
-        hamburgerLines[2].classList.add("-rotate-45", "-translate-y-[7px]");
+        openMobileMenu();
       }
     });
 
     // Close mobile menu on clicking any navigation link
     mobileMenuOverlay.querySelectorAll("a").forEach(link => {
-      link.addEventListener("click", () => {
-        mobileMenuOverlay.classList.remove("opacity-100", "pointer-events-auto");
-        mobileMenuOverlay.classList.add("opacity-0", "pointer-events-none");
-        hamburgerLines[0].classList.remove("rotate-45", "translate-y-[7px]");
-        hamburgerLines[1].classList.remove("opacity-0");
-        hamburgerLines[2].classList.remove("-rotate-45", "-translate-y-[7px]");
-      });
+      link.addEventListener("click", closeMobileMenu);
     });
   }
 
@@ -890,7 +892,7 @@ function initMainApp() {
         <div class="shrink-0 text-xs sm:text-sm font-mono text-white group-hover:text-[#0ea5e9] flex items-center gap-2 transition-colors">
           <span>${dateStr}</span>
           <span class="opacity-40">|</span>
-          <span class="group-hover:translate-x-0.5 transition-transform">View Details →</span>
+          <span class="group-hover:translate-x-0.5 transition-transform">View Details</span>
         </div>
       `;
 

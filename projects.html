@@ -45,7 +45,7 @@
       <div class="hidden lg:flex items-center gap-4">
         <button
           class="contact-trigger text-xs font-semibold tracking-[0.12em] uppercase text-[#0ea5e9] border border-[#0ea5e9] px-4 py-2 hover:bg-[#0ea5e9] hover:text-white transition-colors duration-200 rounded-lg shadow-sm shadow-[#0ea5e9]/20">
-          Contact →
+          Contact
         </button>
       </div>
 
@@ -70,7 +70,7 @@
       <a href="projects.html" class="text-4xl font-bold text-[#0ea5e9]">Projects</a>
       <a href="team.html" class="text-4xl font-bold text-slate-300 hover:text-white transition-colors">Team</a>
       <button class="contact-trigger text-4xl font-bold text-[#0ea5e9] hover:opacity-70 transition-opacity text-left">
-        Contact →
+        Contact
       </button>
     </div>
   </div>
@@ -107,20 +107,20 @@
       </div>
 
       <!-- Main content container -->
-      <div class="max-w-[1400px] mx-auto w-full px-6 lg:px-12 z-10 flex-grow flex items-start pt-10 lg:pt-14">
-        <div class="max-w-4xl w-full">
-          <div class="flex flex-col justify-center text-left">
-            <div class="mb-4 flex items-center gap-2.5">
+      <div class="max-w-[1400px] mx-auto w-full px-6 lg:px-12 z-10 flex-grow flex items-center py-8 lg:py-10">
+        <div class="flex flex-col gap-8 w-full">
+          <div class="max-w-3xl flex flex-col justify-center text-left">
+            <div class="mb-3 flex items-center gap-2.5">
               <span
                 class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-[11px] font-mono font-bold tracking-widest text-[#0ea5e9] bg-[#0ea5e9]/10 border border-[#0ea5e9]/30 uppercase">
                 <span class="w-1.5 h-1.5 rounded-full bg-[#0ea5e9] animate-pulse"></span>
                 OPEN SOURCE &amp; SOFTWARE
               </span>
             </div>
-            <div class="mb-6 animate-fade-up">
+            <div class="mb-4 animate-fade-up">
               <p style="
                 font-size: clamp(2.6rem, 7.5vw, 4.5rem);
-                line-height: 1.15;
+                line-height: 1.1;
                 letter-spacing: normal;
                 word-spacing: normal;
                 font-weight: 800;
@@ -142,6 +142,114 @@
               </p>
             </div>
           </div>
+
+          <!-- Horizontal Stacked Browser Window Preview Cards (4 Website Projects) -->
+          <div class="hidden lg:block animate-fade-up" style="animation-delay: 0.3s;">
+            <style>
+              .project-deck {
+                position: relative;
+                width: 100%;
+                height: 205px;
+              }
+              .project-deck .deck-card {
+                position: absolute;
+                top: 0;
+                width: 280px;
+                transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.25s ease, box-shadow 0.25s ease;
+                will-change: transform;
+              }
+              .project-deck .deck-card:hover {
+                transform: translateY(-10px) scale(1.03);
+                border-color: #0ea5e9;
+                box-shadow: 0 24px 48px -12px rgba(14, 165, 233, 0.25);
+              }
+              .project-deck .deck-card:hover ~ .deck-card {
+                transform: translateX(190px);
+              }
+            </style>
+
+            <div class="project-deck">
+              <!-- Card 1 (Left/Back): Ramanujan Conjectures -->
+              <a href="#projects-grid"
+                class="deck-card z-10 rounded-xl overflow-hidden bg-[#0d1424] border border-slate-700/80 shadow-2xl"
+                style="left: 0px;">
+                <div class="flex items-center justify-between px-3 py-1.5 bg-[#080d1a] border-b border-slate-800">
+                  <div class="flex items-center gap-1.5">
+                    <span class="w-2 h-2 rounded-full bg-rose-500/80"></span>
+                    <span class="w-2 h-2 rounded-full bg-amber-400/80"></span>
+                    <span class="w-2 h-2 rounded-full bg-emerald-400/80"></span>
+                  </div>
+                  <span class="text-[10px] font-mono text-slate-400 truncate">ramanujan.vnit.ac.in</span>
+                </div>
+                <div class="relative h-36 overflow-hidden">
+                  <img src="images/project-ramanujan.png" alt="Ramanujan Conjectures Preview" class="w-full h-full object-cover object-top">
+                  <div class="absolute inset-x-0 bottom-0 px-3 py-2 bg-gradient-to-t from-[#080d1a] via-[#080d1a]/80 to-transparent">
+                    <p class="text-xs font-bold text-white">Ramanujan Conjectures</p>
+                  </div>
+                </div>
+              </a>
+
+              <!-- Card 2: V3F Incubation -->
+              <a href="#projects-grid"
+                class="deck-card z-20 rounded-xl overflow-hidden bg-[#0d1424] border border-slate-700/80 shadow-2xl"
+                style="left: 105px;">
+                <div class="flex items-center justify-between px-3 py-1.5 bg-[#080d1a] border-b border-slate-800">
+                  <div class="flex items-center gap-1.5">
+                    <span class="w-2 h-2 rounded-full bg-rose-500/80"></span>
+                    <span class="w-2 h-2 rounded-full bg-amber-400/80"></span>
+                    <span class="w-2 h-2 rounded-full bg-emerald-400/80"></span>
+                  </div>
+                  <span class="text-[10px] font-mono text-slate-400 truncate">v3f.vnit.ac.in</span>
+                </div>
+                <div class="relative h-36 overflow-hidden">
+                  <img src="images/project-v3f.png" alt="V3F VNIT Incubation Centre Preview" class="w-full h-full object-cover object-top">
+                  <div class="absolute inset-x-0 bottom-0 px-3 py-2 bg-gradient-to-t from-[#080d1a] via-[#080d1a]/80 to-transparent">
+                    <p class="text-xs font-bold text-white">V3F Incubation Centre</p>
+                  </div>
+                </div>
+              </a>
+
+              <!-- Card 3: SPIC MACAY -->
+              <a href="#projects-grid"
+                class="deck-card z-30 rounded-xl overflow-hidden bg-[#0d1424] border border-slate-700/80 shadow-2xl"
+                style="left: 210px;">
+                <div class="flex items-center justify-between px-3 py-1.5 bg-[#080d1a] border-b border-slate-800">
+                  <div class="flex items-center gap-1.5">
+                    <span class="w-2 h-2 rounded-full bg-rose-500/80"></span>
+                    <span class="w-2 h-2 rounded-full bg-amber-400/80"></span>
+                    <span class="w-2 h-2 rounded-full bg-emerald-400/80"></span>
+                  </div>
+                  <span class="text-[10px] font-mono text-slate-400 truncate">spicmacay.vnit.ac.in</span>
+                </div>
+                <div class="relative h-36 overflow-hidden">
+                  <img src="images/project-spicmacay.png" alt="SPIC MACAY VNIT Nagpur Preview" class="w-full h-full object-cover object-top">
+                  <div class="absolute inset-x-0 bottom-0 px-3 py-2 bg-gradient-to-t from-[#080d1a] via-[#080d1a]/80 to-transparent">
+                    <p class="text-xs font-bold text-white">SPIC MACAY VNIT</p>
+                  </div>
+                </div>
+              </a>
+
+              <!-- Card 4 (Right/Front): 180 Degrees Consulting -->
+              <a href="#projects-grid"
+                class="deck-card z-40 rounded-xl overflow-hidden bg-[#0d1424] border border-[#0ea5e9]/50 shadow-2xl shadow-[#0ea5e9]/15"
+                style="left: 315px;">
+                <div class="flex items-center justify-between px-3 py-1.5 bg-[#080d1a] border-b border-slate-800">
+                  <div class="flex items-center gap-1.5">
+                    <span class="w-2 h-2 rounded-full bg-rose-500/80"></span>
+                    <span class="w-2 h-2 rounded-full bg-amber-400/80"></span>
+                    <span class="w-2 h-2 rounded-full bg-emerald-400/80"></span>
+                  </div>
+                  <span class="text-[10px] font-mono text-[#0ea5e9] truncate">180dc.vnit.ac.in</span>
+                </div>
+                <div class="relative h-36 overflow-hidden">
+                  <img src="images/project-180dc.png" alt="180 Degrees Consulting VNIT Preview" class="w-full h-full object-cover object-top">
+                  <div class="absolute inset-x-0 bottom-0 px-3 py-2 bg-gradient-to-t from-[#080d1a] via-[#080d1a]/80 to-transparent">
+                    <p class="text-xs font-bold text-white">180 Degrees Consulting VNIT</p>
+                  </div>
+                </div>
+              </a>
+            </div>
+          </div>
         </div>
       </div>
 
@@ -158,12 +266,8 @@
           <div class="flex flex-wrap gap-4 md:justify-end shrink-0 pb-1">
             <a href="#projects-grid"
               class="inline-block bg-[#0ea5e9] text-white px-8 py-4 text-xs font-mono font-bold tracking-[0.15em] uppercase hover:bg-[#0284c7] transition-all duration-200 shadow-lg shadow-[#0ea5e9]/25 hover:shadow-xl hover:shadow-[#0ea5e9]/40 rounded-xl border border-[#0ea5e9]/40 hover:-translate-y-0.5">
-              View Projects ↓
+              View Projects
             </a>
-            <button
-              class="contact-trigger inline-block border-2 border-[#0ea5e9] text-[#0ea5e9] px-8 py-4 text-xs font-mono font-bold tracking-[0.15em] uppercase hover:bg-[#0ea5e9] hover:text-white transition-all duration-200 shadow-lg shadow-[#0ea5e9]/20 rounded-xl hover:-translate-y-0.5">
-              Get in Touch
-            </button>
           </div>
         </div>
       </div>
@@ -632,7 +736,6 @@
             <a href="mailto:acm@vnit.ac.in"
               class="inline-flex items-center gap-2.5 bg-[#0ea5e9] text-white px-8 py-4 text-xs font-mono font-bold tracking-[0.15em] uppercase hover:bg-[#0284c7] transition-all duration-300 shadow-xl shadow-[#0ea5e9]/30 hover:shadow-2xl hover:shadow-[#0ea5e9]/50 rounded-xl border border-[#0ea5e9]/50 hover:-translate-y-0.5 group/pitch">
               <span>Pitch a Project</span>
-              <span class="transition-transform duration-200 group-hover/pitch:translate-x-1">→</span>
             </a>
             <button
               class="contact-trigger inline-flex items-center gap-2.5 border-2 border-[#0ea5e9] text-[#0ea5e9] px-8 py-4 text-xs font-mono font-bold tracking-[0.15em] uppercase hover:bg-[#0ea5e9] hover:text-white transition-all duration-300 shadow-lg shadow-[#0ea5e9]/20 rounded-xl hover:-translate-y-0.5">
@@ -818,7 +921,7 @@
           </div>
           <button type="submit"
             class="bg-[#0ea5e9] text-white px-6 py-3.5 text-xs font-semibold tracking-[0.15em] uppercase hover:bg-[#0284c7] transition-colors">
-            Send Message →
+            Send Message
           </button>
         </form>
 
