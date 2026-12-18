@@ -1,8 +1,74 @@
 function initMainApp() {
   document.documentElement.classList.add("js-loaded");
   // ==========================================
-  // 1. HEADER SCROLL EFFECT (Permanently applied via CSS classes in HTML)
+  // 1. HEADER SCROLL EFFECT & SLIDING NAV INDICATOR
   // ==========================================
+  const desktopNav = document.querySelector("#site-header nav .hidden.lg\\:flex.items-center.gap-8");
+  if (desktopNav) {
+    desktopNav.style.position = "relative";
+    const navLinks = Array.from(desktopNav.querySelectorAll("a"));
+    const activeLink = navLinks.find(link => link.className.includes("text-[#0ea5e9]"));
+
+    if (activeLink) {
+      const indicator = document.createElement("span");
+      indicator.className = "nav-active-indicator";
+      desktopNav.appendChild(indicator);
+
+      let currentTarget = activeLink;
+
+      const moveIndicator = (target, animate = true) => {
+        currentTarget = target;
+        if (!animate) indicator.style.transition = "none";
+        indicator.style.left = `${target.offsetLeft}px`;
+        indicator.style.width = `${target.offsetWidth}px`;
+        indicator.style.opacity = "1";
+        if (!animate) {
+          indicator.offsetHeight; // force reflow
+          indicator.style.transition = "";
+        }
+      };
+
+      let prev = null;
+      try {
+        prev = JSON.parse(sessionStorage.getItem("acm_nav_prev_rect") || "null");
+        sessionStorage.removeItem("acm_nav_prev_rect");
+      } catch (e) {}
+
+      if (
+        prev &&
+        typeof prev.left === "number" &&
+        typeof prev.width === "number" &&
+        Math.abs(prev.left - activeLink.offsetLeft) >= 2
+      ) {
+        indicator.style.transition = "none";
+        indicator.style.left = `${prev.left}px`;
+        indicator.style.width = `${prev.width}px`;
+        indicator.style.opacity = "1";
+        indicator.offsetHeight;
+        requestAnimationFrame(() => {
+          indicator.style.transition = "";
+          requestAnimationFrame(() => moveIndicator(activeLink, true));
+        });
+      } else {
+        moveIndicator(activeLink, false);
+      }
+
+      navLinks.forEach(link => {
+        link.addEventListener("mouseenter", () => moveIndicator(link, true));
+        link.addEventListener("click", () => {
+          try {
+            sessionStorage.setItem(
+              "acm_nav_prev_rect",
+              JSON.stringify({ left: currentTarget.offsetLeft, width: currentTarget.offsetWidth })
+            );
+          } catch (e) {}
+        });
+      });
+
+      desktopNav.addEventListener("mouseleave", () => moveIndicator(activeLink, true));
+      window.addEventListener("resize", () => moveIndicator(activeLink, false));
+    }
+  }
 
   // ==========================================
   // 2. MOBILE HAMBURGER MENU
@@ -13,24 +79,23 @@ function initMainApp() {
 
   if (mobileMenuButton && mobileMenuOverlay) {
     const closeMobileMenu = () => {
-      mobileMenuOverlay.classList.remove("opacity-100", "pointer-events-auto", "is-open");
-      mobileMenuOverlay.classList.add("opacity-0", "pointer-events-none");
+      mobileMenuOverlay.classList.remove("opacity-100", "pointer-events-auto", "scale-100", "translate-y-0", "is-open");
+      mobileMenuOverlay.classList.add("opacity-0", "pointer-events-none", "scale-90", "-translate-y-2");
       hamburgerLines[0].classList.remove("rotate-45", "translate-y-[7px]");
       hamburgerLines[1].classList.remove("opacity-0");
       hamburgerLines[2].classList.remove("-rotate-45", "-translate-y-[7px]");
-      document.body.style.overflow = "";
     };
 
     const openMobileMenu = () => {
-      mobileMenuOverlay.classList.remove("opacity-0", "pointer-events-none");
-      mobileMenuOverlay.classList.add("opacity-100", "pointer-events-auto", "is-open");
+      mobileMenuOverlay.classList.remove("opacity-0", "pointer-events-none", "scale-90", "-translate-y-2");
+      mobileMenuOverlay.classList.add("opacity-100", "pointer-events-auto", "scale-100", "translate-y-0", "is-open");
       hamburgerLines[0].classList.add("rotate-45", "translate-y-[7px]");
       hamburgerLines[1].classList.add("opacity-0");
       hamburgerLines[2].classList.add("-rotate-45", "-translate-y-[7px]");
-      document.body.style.overflow = "hidden";
     };
 
-    mobileMenuButton.addEventListener("click", () => {
+    mobileMenuButton.addEventListener("click", (e) => {
+      e.stopPropagation();
       const isOpen = mobileMenuOverlay.classList.contains("opacity-100");
       if (isOpen) {
         closeMobileMenu();
@@ -39,9 +104,19 @@ function initMainApp() {
       }
     });
 
-    // Close mobile menu on clicking any navigation link
+    // Close mobile menu on clicking any navigation link or outside the popover
     mobileMenuOverlay.querySelectorAll("a").forEach(link => {
       link.addEventListener("click", closeMobileMenu);
+    });
+
+    document.addEventListener("click", (e) => {
+      if (
+        mobileMenuOverlay.classList.contains("opacity-100") &&
+        !mobileMenuOverlay.contains(e.target) &&
+        !mobileMenuButton.contains(e.target)
+      ) {
+        closeMobileMenu();
+      }
     });
   }
 
@@ -60,8 +135,8 @@ function initMainApp() {
     if (contactPanel && contactBackdrop) {
       // Close mobile menu if open
       if (mobileMenuOverlay && mobileMenuOverlay.classList.contains("opacity-100")) {
-        mobileMenuOverlay.classList.remove("opacity-100", "pointer-events-auto");
-        mobileMenuOverlay.classList.add("opacity-0", "pointer-events-none");
+        mobileMenuOverlay.classList.remove("opacity-100", "pointer-events-auto", "scale-100", "translate-y-0", "is-open");
+        mobileMenuOverlay.classList.add("opacity-0", "pointer-events-none", "scale-90", "-translate-y-2");
         hamburgerLines[0].classList.remove("rotate-45", "translate-y-[7px]");
         hamburgerLines[1].classList.remove("opacity-0");
         hamburgerLines[2].classList.remove("-rotate-45", "-translate-y-[7px]");

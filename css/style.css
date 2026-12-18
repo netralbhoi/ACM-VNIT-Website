@@ -295,6 +295,17 @@ body {
   display: flex;
 }
 
+.nav-active-indicator {
+  position: absolute;
+  bottom: -6px;
+  height: 2px;
+  border-radius: 9999px;
+  background: linear-gradient(90deg, #0ea5e9, #38bdf8);
+  box-shadow: 0 0 10px rgba(14, 165, 233, 0.7);
+  transition: left 0.35s cubic-bezier(0.22, 1, 0.36, 1), width 0.35s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.25s ease;
+  pointer-events: none;
+}
+
 /* ── ACM-VNIT Glass Text Effect ─────────────────────────────── */
 
 @keyframes glassFloat {
@@ -533,5 +544,268 @@ body {
 #official-bulletin .bulletin-point-item:hover span {
   color: #0ea5e9 !important;
   -webkit-text-fill-color: #0ea5e9 !important;
+}
+
+/* ── Mobile-Only Responsive Overrides (< 768px) ─────────────────────────── */
+@media (max-width: 767px) {
+  html,
+  body {
+    overflow-x: hidden;
+    max-width: 100%;
+  }
+
+  main,
+  section,
+  header,
+  footer {
+    max-width: 100%;
+  }
+
+  main section {
+    overflow-x: hidden;
+  }
+
+  /* Prevent mobile background-attachment: fixed rendering glitches */
+  [style*="background-attachment: fixed"] {
+    background-attachment: scroll !important;
+  }
+
+  /* Prevent heading nowrap overflow on narrow mobile screens */
+  main p.whitespace-nowrap,
+  main h1.whitespace-nowrap,
+  main h2.whitespace-nowrap {
+    white-space: normal !important;
+  }
+
+  /* Header & mobile menu button */
+  #site-header nav {
+    padding-left: 1rem;
+    padding-right: 1rem;
+    height: 3.75rem;
+  }
+
+  #site-header nav a span:first-child {
+    font-size: 0.6875rem;
+    line-height: 1.2;
+  }
+
+  .mobile-menu-button {
+    min-width: 44px;
+    min-height: 44px;
+    align-items: center;
+    justify-content: center;
+  }
+
+  /* Hero section reshaping across all pages */
+  #hero-section {
+    min-height: 100vh !important;
+    min-height: 100dvh !important;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding-top: 5.25rem !important;
+    padding-bottom: 1.5rem !important;
+  }
+
+  #hero-section > div[class*="top-24"] {
+    top: 4.25rem !important;
+  }
+
+  #hero-section .pt-10,
+  #hero-section .py-8 {
+    padding-top: 2rem !important;
+    padding-bottom: 0.75rem !important;
+  }
+
+  #hero-section h1[style*="clamp(2.6rem"],
+  #hero-section p[style*="clamp(2.6rem"],
+  h1[style*="clamp(2.6rem"],
+  p[style*="clamp(2.6rem"] {
+    font-size: 2.6rem !important;
+    line-height: 1.1 !important;
+    letter-spacing: normal !important;
+  }
+
+  #hero-section p.text-base {
+    font-size: 1rem !important;
+    line-height: 1.625 !important;
+    max-width: 100% !important;
+  }
+
+  #hero-section .bot-bar {
+    margin-top: 1.75rem;
+  }
+
+  #hero-section .bot-bar > div {
+    gap: 1.25rem;
+  }
+
+  #hero-section .bot-bar .pt-6 {
+    padding-top: 1rem;
+    gap: 0.75rem 1.25rem;
+  }
+
+  #hero-section .bot-bar a,
+  #hero-section .bot-bar button {
+    display: inline-flex !important;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    text-align: center;
+    min-height: 44px;
+    padding: 0.85rem 1.25rem;
+  }
+
+  /* Keep compact 3-stat strip in Events hero on one row */
+  #hero-section .grid-cols-3 {
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+    gap: 0.75rem !important;
+  }
+
+  /* Section & stat typography scaling */
+  main p[style*="clamp(2.1rem"],
+  main p[style*="clamp(2.3rem"],
+  main p[style*="clamp(1.75rem"] {
+    font-size: clamp(1.45rem, 6vw, 1.95rem) !important;
+    line-height: 1.15 !important;
+  }
+
+  main p[style*="clamp(3rem"],
+  main h2[style*="clamp(3rem"],
+  main span[style*="clamp(3rem"] {
+    font-size: clamp(2rem, 8.5vw, 2.6rem) !important;
+    line-height: 1.05 !important;
+  }
+
+  main h3[style*="clamp(1.25rem"] {
+    font-size: 1.125rem !important;
+    line-height: 1.3 !important;
+  }
+
+  /* Single-column vertical flow for multi-column grids */
+  main .grid-cols-2,
+  main .grid-cols-3,
+  main .grid-cols-4,
+  main .grid-cols-5 {
+    grid-template-columns: minmax(0, 1fr) !important;
+    gap: 1rem !important;
+  }
+
+  /* Domain cards readable on touchscreens without hover */
+  main a[href="domains.html"].group,
+  main #domains-list .group {
+    min-height: 175px !important;
+    padding: 1.25rem !important;
+  }
+
+  main a[href="domains.html"].group h3,
+  main #domains-list .group h3 {
+    font-size: 1.25rem !important;
+  }
+
+  main a[href="domains.html"].group p.max-h-0,
+  main #domains-list .group p.max-h-0 {
+    max-height: none !important;
+    opacity: 1 !important;
+    margin-top: 0.5rem !important;
+    transform: none !important;
+  }
+
+  /* Balanced mobile section spacing & card padding */
+  main section[class*="py-20"],
+  main section[class*="py-28"],
+  main section[class*="py-16"],
+  main section[class*="py-14"] {
+    padding-top: 3rem !important;
+    padding-bottom: 3rem !important;
+  }
+
+  main .p-8,
+  main .p-10 {
+    padding: 1.25rem !important;
+  }
+
+  main .gap-16,
+  main .gap-12,
+  main .gap-10 {
+    gap: 1.5rem !important;
+  }
+
+  /* Tables & contact drawer */
+  table {
+    display: block;
+    width: 100%;
+    overflow-x: auto;
+  }
+
+  .contact-panel {
+    width: 100vw !important;
+    max-width: 100vw !important;
+    padding: 1.5rem !important;
+  }
+
+  /* Team filter tabs horizontal scroll strip on mobile */
+  .team-tab-btn {
+    min-height: 44px;
+    padding: 0.65rem 1rem !important;
+  }
+
+  /* Footer & modals on mobile */
+  footer .max-w-\[1400px\] {
+    padding-top: 2.5rem !important;
+    padding-bottom: 2.5rem !important;
+  }
+
+  footer .justify-evenly {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 1.5rem !important;
+    width: 100% !important;
+    padding-top: 1.25rem;
+    border-top: 1px solid #1e293b;
+  }
+
+  footer .justify-evenly > div:first-child ul {
+    display: grid !important;
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+    gap: 0.75rem 1rem !important;
+  }
+
+  footer .justify-evenly > div:last-child ul {
+    display: flex !important;
+    flex-direction: row !important;
+    flex-wrap: wrap;
+    gap: 1.5rem !important;
+  }
+
+  footer p {
+    word-break: break-word;
+  }
+
+  footer div:has(> iframe) {
+    position: relative !important;
+    width: 100% !important;
+    height: 240px !important;
+  }
+
+  footer iframe {
+    position: absolute !important;
+    inset: 0 !important;
+    display: block !important;
+    width: 100% !important;
+    height: 100% !important;
+    min-width: 100% !important;
+    max-width: none !important;
+    transform: translateZ(0) !important;
+    -webkit-transform: translateZ(0) !important;
+    border: 0 !important;
+  }
+
+  #notice-modal > div,
+  #reg-modal > div {
+    max-height: 90vh;
+    overflow-y: auto;
+    padding: 1.25rem !important;
+  }
 }
 
