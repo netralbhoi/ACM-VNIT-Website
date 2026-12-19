@@ -197,7 +197,7 @@
       <div class="max-w-[1400px] mx-auto px-6 lg:px-12">
 
         <!-- Header & Category Filter Controls -->
-        <div class="reveal mb-12 flex flex-col gap-6">
+        <div class="reveal mb-12 flex flex-col gap-6 relative z-40">
           <div>
             <span
               class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-[11px] font-mono font-bold tracking-widest text-[#0ea5e9] bg-[#0ea5e9]/10 border border-[#0ea5e9]/30 uppercase mb-3">
@@ -221,8 +221,8 @@
             </p>
           </div>
 
-          <!-- Category Filter Tabs (Single line below heading) -->
-          <div class="w-full overflow-x-auto pb-2 scrollbar-none">
+          <!-- Category Filter Tabs (Desktop/Tablet) -->
+          <div class="hidden md:block w-full overflow-x-auto pb-2 scrollbar-none">
             <div
               class="inline-flex flex-nowrap gap-2 bg-[#0d1424] p-2 rounded-2xl border border-slate-800 shrink-0 min-w-max">
               <button
@@ -253,6 +253,50 @@
               <button
                 class="team-tab-btn px-4 py-2.5 rounded-xl text-xs font-mono font-bold uppercase tracking-wider transition-all text-slate-400 hover:text-white hover:bg-slate-800/60 shrink-0 whitespace-nowrap"
                 data-filter="media">
+                The Digital Voice
+              </button>
+            </div>
+          </div>
+
+          <!-- Mobile-Only Pop-out Filter Dropdown -->
+          <div class="md:hidden relative w-full mobile-team-filter">
+            <button type="button"
+              class="mobile-team-filter-btn w-full flex items-center justify-between gap-3 px-4 py-3 rounded-xl bg-[#0d1424] border border-slate-700/80 text-white text-xs font-mono font-bold uppercase tracking-wider shadow-lg min-h-[44px]">
+              <span class="flex items-center gap-2">
+                <svg class="w-4 h-4 text-[#0ea5e9] shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M3 4a1 1 0 011-1h16a1 1 0 011 1v2.586a1 1 0 01-.293.707l-6.414 6.414a1 1 0 00-.293.707V17l-4 4v-6.586a1 1 0 00-.293-.707L3.293 7.293A1 1 0 013 6.586V4z" />
+                </svg>
+                <span class="mobile-team-filter-label">Filter: All (15)</span>
+              </span>
+              <svg class="mobile-team-filter-chevron w-4 h-4 text-[#0ea5e9] transition-transform duration-200" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+              </svg>
+            </button>
+
+            <div
+              class="mobile-team-filter-menu absolute left-0 right-0 top-full mt-2 z-50 rounded-2xl bg-[#0d1424] border border-slate-700/90 shadow-2xl shadow-black/80 p-2 flex flex-col gap-1 origin-top scale-95 opacity-0 pointer-events-none transition-all duration-200">
+              <button type="button" data-filter="all" data-label="All (15)"
+                class="mobile-team-filter-opt active text-left px-3.5 py-2.5 rounded-xl text-xs font-mono font-bold uppercase tracking-wider bg-[#0ea5e9] text-white">
+                All (15)
+              </button>
+              <button type="button" data-filter="exec" data-label="Executive Board"
+                class="mobile-team-filter-opt text-left px-3.5 py-2.5 rounded-xl text-xs font-mono font-bold uppercase tracking-wider text-slate-300 hover:bg-slate-800/70">
+                Executive Board
+              </button>
+              <button type="button" data-filter="web" data-label="Web Development"
+                class="mobile-team-filter-opt text-left px-3.5 py-2.5 rounded-xl text-xs font-mono font-bold uppercase tracking-wider text-slate-300 hover:bg-slate-800/70">
+                Web Development
+              </button>
+              <button type="button" data-filter="cp" data-label="Competitive Programming"
+                class="mobile-team-filter-opt text-left px-3.5 py-2.5 rounded-xl text-xs font-mono font-bold uppercase tracking-wider text-slate-300 hover:bg-slate-800/70">
+                Competitive Programming
+              </button>
+              <button type="button" data-filter="aiml" data-label="AI &amp; Machine Learning"
+                class="mobile-team-filter-opt text-left px-3.5 py-2.5 rounded-xl text-xs font-mono font-bold uppercase tracking-wider text-slate-300 hover:bg-slate-800/70">
+                AI &amp; Machine Learning
+              </button>
+              <button type="button" data-filter="media" data-label="The Digital Voice"
+                class="mobile-team-filter-opt text-left px-3.5 py-2.5 rounded-xl text-xs font-mono font-bold uppercase tracking-wider text-slate-300 hover:bg-slate-800/70">
                 The Digital Voice
               </button>
             </div>
@@ -1257,7 +1301,7 @@
             class="mt-4 w-full h-72 sm:h-80 lg:h-[290px] rounded-xl overflow-hidden border border-[--color-border] shadow-sm">
             <iframe
               src="https://maps.google.com/maps?q=Visvesvaraya+National+Institute+of+Technology,+Nagpur,+Maharashtra+440010&output=embed&z=16"
-              width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy"
+              width="100%" height="100%" style="border:0;display:block;width:100%;height:100%;" allowfullscreen="" loading="lazy"
               referrerpolicy="no-referrer-when-downgrade">
             </iframe>
           </div>

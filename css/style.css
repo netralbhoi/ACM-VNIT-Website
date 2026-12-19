@@ -49,12 +49,25 @@
 
 /* ── Global font-weight reduction ───────────────────────────── */
 /* font-black (900) → 800  |  font-bold (700) → 600 */
-.font-black  { font-weight: 800 !important; }
-.font-bold   { font-weight: 600 !important; }
-.font-extrabold { font-weight: 700 !important; }
+.font-black {
+  font-weight: 800 !important;
+}
+
+.font-bold {
+  font-weight: 600 !important;
+}
+
+.font-extrabold {
+  font-weight: 700 !important;
+}
 
 
-h1, h2, h3, h4, h5, h6 {
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
   letter-spacing: normal;
   word-spacing: normal;
   color: #ffffff !important;
@@ -77,12 +90,24 @@ h1, h2, h3, h4, h5, h6 {
 }
 
 /* Dark section containers — headings inside should be white */
-.bg-\[#0f172a\] h1, .bg-\[#0f172a\] h2, .bg-\[#0f172a\] h3,
-.bg-\[#1e293b\] h1, .bg-\[#1e293b\] h2, .bg-\[#1e293b\] h3,
-.bg-\[#080d1a\] h1, .bg-\[#080d1a\] h2, .bg-\[#080d1a\] h3,
-.bg-\[#0d1424\] h1, .bg-\[#0d1424\] h2, .bg-\[#0d1424\] h3,
-[class*="from-\[#1e293b\]"] h1, [class*="from-\[#1e293b\]"] h2, [class*="from-\[#1e293b\]"] h3,
-[class*="from-\[#0f172a\]"] h1, [class*="from-\[#0f172a\]"] h2, [class*="from-\[#0f172a\]"] h3 {
+.bg-\[#0f172a\] h1,
+.bg-\[#0f172a\] h2,
+.bg-\[#0f172a\] h3,
+.bg-\[#1e293b\] h1,
+.bg-\[#1e293b\] h2,
+.bg-\[#1e293b\] h3,
+.bg-\[#080d1a\] h1,
+.bg-\[#080d1a\] h2,
+.bg-\[#080d1a\] h3,
+.bg-\[#0d1424\] h1,
+.bg-\[#0d1424\] h2,
+.bg-\[#0d1424\] h3,
+[class*="from-\[#1e293b\]"] h1,
+[class*="from-\[#1e293b\]"] h2,
+[class*="from-\[#1e293b\]"] h3,
+[class*="from-\[#0f172a\]"] h1,
+[class*="from-\[#0f172a\]"] h2,
+[class*="from-\[#0f172a\]"] h3 {
   color: #ffffff !important;
   -webkit-text-fill-color: #ffffff !important;
 }
@@ -199,7 +224,11 @@ body {
 }
 
 /* Scroll reveal animation layers */
-.reveal, .reveal-left, .reveal-right, .reveal-up, .reveal-scale {
+.reveal,
+.reveal-left,
+.reveal-right,
+.reveal-up,
+.reveal-scale {
   opacity: 0;
   will-change: opacity, transform;
   transition: opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1), transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
@@ -275,7 +304,7 @@ body {
   display: block;
 }
 
-@media (max-width: 800px) {
+@media (max-width: 1023px) {
   .desktop-nav {
     display: none !important;
   }
@@ -285,13 +314,46 @@ body {
   }
 }
 
-@media (min-width: 801px) {
+@media (min-width: 1024px) {
   .mobile-menu-button {
     display: none !important;
   }
 }
 
-.bot-bar{
+@media (min-width: 1024px) and (max-width: 1279px) {
+  #site-header nav {
+    padding-left: 1.5rem !important;
+    padding-right: 1.5rem !important;
+    gap: 1rem;
+  }
+
+  #site-header nav > a {
+    max-width: 235px;
+    flex-shrink: 0;
+  }
+
+  #site-header nav > a span:first-child {
+    font-size: 0.6875rem;
+    line-height: 1.2;
+  }
+
+  #site-header nav > div.lg\:flex.items-center.gap-8 {
+    gap: 1.15rem !important;
+  }
+
+  #site-header nav > div.lg\:flex.items-center.gap-8 a {
+    font-size: 0.6875rem;
+    letter-spacing: 0.06em;
+  }
+
+  #site-header nav .contact-trigger {
+    padding: 0.45rem 0.85rem !important;
+    font-size: 0.6875rem;
+    flex-shrink: 0;
+  }
+}
+
+.bot-bar {
   display: flex;
 }
 
@@ -309,8 +371,15 @@ body {
 /* ── ACM-VNIT Glass Text Effect ─────────────────────────────── */
 
 @keyframes glassFloat {
-  0%, 100% { transform: translateY(0px); }
-  50%       { transform: translateY(-8px); }
+
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+
+  50% {
+    transform: translateY(-8px);
+  }
 }
 
 /* invisible wrapper — anchors position */
@@ -331,7 +400,7 @@ body {
 
   /* make the fill fully transparent so the background shows through */
   color: transparent;
-  
+
   /* thin white edge stroke */
   -webkit-text-stroke: 1.5px rgba(255, 255, 255, 0.35);
 
@@ -343,14 +412,14 @@ body {
     -3px -3px 3px rgba(255, 255, 255, 0.3),
 
     /* Dark refracting edge shadows (bottom-right) */
-     1px  1px 0px rgba(0, 0, 0, 0.65),
-     2px  2px 1px rgba(0, 0, 0, 0.45),
-     3px  3px 3px rgba(0, 0, 0, 0.25),
+    1px 1px 0px rgba(0, 0, 0, 0.65),
+    2px 2px 1px rgba(0, 0, 0, 0.45),
+    3px 3px 3px rgba(0, 0, 0, 0.25),
 
     /* Light blue glass tint refraction */
-     0px  0px 4px rgba(173, 230, 255, 0.55),
-     0px  0px 8px rgba(173, 230, 255, 0.3),
-     0px  0px 16px rgba(173, 230, 255, 0.15);
+    0px 0px 4px rgba(173, 230, 255, 0.55),
+    0px 0px 8px rgba(173, 230, 255, 0.3),
+    0px 0px 16px rgba(173, 230, 255, 0.15);
 
   /* floating */
   animation: glassFloat 5s ease-in-out infinite;
@@ -368,14 +437,14 @@ body {
     -3px -3px 3px rgba(255, 255, 255, 0.5),
 
     /* Dark shading - deeper */
-     1px  1px 0px rgba(0, 0, 0, 0.8),
-     2px  2px 1px rgba(0, 0, 0, 0.6),
-     3px  3px 3px rgba(0, 0, 0, 0.4),
+    1px 1px 0px rgba(0, 0, 0, 0.8),
+    2px 2px 1px rgba(0, 0, 0, 0.6),
+    3px 3px 3px rgba(0, 0, 0, 0.4),
 
     /* Glow - vibrant cyan-blue refraction */
-     0px  0px 6px rgba(173, 230, 255, 0.75),
-     0px  0px 12px rgba(173, 230, 255, 0.5),
-     0px  0px 24px rgba(173, 230, 255, 0.3);
+    0px 0px 6px rgba(173, 230, 255, 0.75),
+    0px 0px 12px rgba(173, 230, 255, 0.5),
+    0px 0px 24px rgba(173, 230, 255, 0.3);
 
   transform: translateY(-2px) scale(1.03);
 }
@@ -416,6 +485,7 @@ body {
 .theme-card-glow {
   transition: all 0.35s cubic-bezier(0.22, 1, 0.36, 1);
 }
+
 .theme-card-glow:hover {
   box-shadow: 0 12px 32px -8px rgba(37, 99, 235, 0.12), 0 4px 12px -2px rgba(0, 0, 0, 0.04);
   transform: translateY(-3px);
@@ -524,6 +594,7 @@ body {
   box-shadow: 0 4px 14px 0 rgba(37, 99, 235, 0.25);
   transition: all 0.25s ease;
 }
+
 .btn-gradient-primary:hover {
   background: linear-gradient(135deg, #1d4ed8 0%, #4338ca 100%);
   box-shadow: 0 6px 20px 0 rgba(37, 99, 235, 0.35);
@@ -548,6 +619,7 @@ body {
 
 /* ── Mobile-Only Responsive Overrides (< 768px) ─────────────────────────── */
 @media (max-width: 767px) {
+
   html,
   body {
     overflow-x: hidden;
@@ -568,6 +640,27 @@ body {
   /* Prevent mobile background-attachment: fixed rendering glitches */
   [style*="background-attachment: fixed"] {
     background-attachment: scroll !important;
+  }
+
+  /* Team hero photo: fit full group photo between title and bottom bar with side padding and smooth top/bottom fade */
+  #hero-section > div[style*="images/team-bg.jpg"] {
+    top: 50% !important;
+    bottom: 17% !important;
+    left: 1.25rem !important;
+    right: 1.25rem !important;
+    width: auto !important;
+    height: auto !important;
+    border-radius: 1rem;
+    background-size: contain !important;
+    background-repeat: no-repeat !important;
+    background-position: center center !important;
+    opacity: 0.9 !important;
+    -webkit-mask-image: linear-gradient(to bottom, transparent 0%, rgba(0, 0, 0, 0.85) 26%, #000 42%, #000 65%, rgba(0, 0, 0, 0.85) 80%, transparent 100%);
+    mask-image: linear-gradient(to bottom, transparent 0%, rgba(0, 0, 0, 0.85) 26%, #000 42%, #000 65%, rgba(0, 0, 0, 0.85) 80%, transparent 100%);
+  }
+
+  #hero-section > div[style*="images/team-bg.jpg"] ~ div[style*="linear-gradient(to bottom"] {
+    background: linear-gradient(to bottom, #080d1a 0%, #080d1a 48%, rgba(8, 13, 26, 0.1) 58%, rgba(8, 13, 26, 0.1) 74%, #080d1a 86%, #080d1a 100%) !important;
   }
 
   /* Prevent heading nowrap overflow on narrow mobile screens */
@@ -600,21 +693,35 @@ body {
   #hero-section {
     min-height: 100vh !important;
     min-height: 100dvh !important;
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    padding-top: 5.25rem !important;
+    display: flex !important;
+    flex-direction: column !important;
+    justify-content: space-between !important;
+    padding-top: 4.75rem !important;
     padding-bottom: 1.5rem !important;
   }
 
-  #hero-section > div[class*="top-24"] {
-    top: 4.25rem !important;
+  #hero-section>div[class*="top-24"] {
+    position: static !important;
+    padding-left: 1.25rem !important;
+    padding-right: 1.25rem !important;
+    margin-bottom: 0.5rem !important;
   }
 
-  #hero-section .pt-10,
-  #hero-section .py-8 {
-    padding-top: 2rem !important;
-    padding-bottom: 0.75rem !important;
+  #hero-section>.max-w-\[1400px\]:not(.bot-bar) {
+    padding: 1rem 1.25rem 0 !important;
+    display: flex !important;
+    flex-direction: column !important;
+    justify-content: flex-start !important;
+    align-items: flex-start !important;
+    flex-grow: 1 !important;
+  }
+
+  #hero-section .mb-6 {
+    margin-bottom: 1rem !important;
+  }
+
+  #hero-section .mb-4 {
+    margin-bottom: 0.75rem !important;
   }
 
   #hero-section h1[style*="clamp(2.6rem"],
@@ -633,10 +740,12 @@ body {
   }
 
   #hero-section .bot-bar {
-    margin-top: 1.75rem;
+    margin-top: 1.25rem !important;
+    padding-left: 1.25rem !important;
+    padding-right: 1.25rem !important;
   }
 
-  #hero-section .bot-bar > div {
+  #hero-section .bot-bar>div {
     gap: 1.25rem;
   }
 
@@ -765,13 +874,13 @@ body {
     border-top: 1px solid #1e293b;
   }
 
-  footer .justify-evenly > div:first-child ul {
+  footer .justify-evenly>div:first-child ul {
     display: grid !important;
     grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
     gap: 0.75rem 1rem !important;
   }
 
-  footer .justify-evenly > div:last-child ul {
+  footer .justify-evenly>div:last-child ul {
     display: flex !important;
     flex-direction: row !important;
     flex-wrap: wrap;
@@ -796,16 +905,17 @@ body {
     height: 100% !important;
     min-width: 100% !important;
     max-width: none !important;
-    transform: translateZ(0) !important;
-    -webkit-transform: translateZ(0) !important;
     border: 0 !important;
   }
 
-  #notice-modal > div,
-  #reg-modal > div {
+  #notice-modal>div,
+  #reg-modal>div {
     max-height: 90vh;
     overflow-y: auto;
     padding: 1.25rem !important;
   }
 }
 
+.mobile-home-duplicate {
+  display: none !important;
+}

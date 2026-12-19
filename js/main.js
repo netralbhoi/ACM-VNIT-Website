@@ -4,10 +4,11 @@ function initMainApp() {
   // 1. HEADER SCROLL EFFECT & SLIDING NAV INDICATOR
   // ==========================================
   const desktopNav = document.querySelector("#site-header nav .hidden.lg\\:flex.items-center.gap-8");
+  let setActiveDesktopNav = null;
   if (desktopNav) {
     desktopNav.style.position = "relative";
     const navLinks = Array.from(desktopNav.querySelectorAll("a"));
-    const activeLink = navLinks.find(link => link.className.includes("text-[#0ea5e9]"));
+    let activeLink = navLinks.find(link => link.className.includes("text-[#0ea5e9]"));
 
     if (activeLink) {
       const indicator = document.createElement("span");
@@ -28,11 +29,27 @@ function initMainApp() {
         }
       };
 
+      setActiveDesktopNav = (href) => {
+        const target = navLinks.find(l => (l.getAttribute("href") || "").toLowerCase() === href);
+        if (!target) return;
+        activeLink = target;
+        navLinks.forEach(l => {
+          if (l === target) {
+            l.classList.remove("text-slate-400", "text-slate-300", "hover:text-white");
+            l.classList.add("text-[#0ea5e9]", "font-bold");
+          } else {
+            l.classList.remove("text-[#0ea5e9]", "font-bold");
+            l.classList.add("text-slate-400", "hover:text-white");
+          }
+        });
+        moveIndicator(target, true);
+      };
+
       let prev = null;
       try {
         prev = JSON.parse(sessionStorage.getItem("acm_nav_prev_rect") || "null");
         sessionStorage.removeItem("acm_nav_prev_rect");
-      } catch (e) {}
+      } catch (e) { }
 
       if (
         prev &&
@@ -61,7 +78,7 @@ function initMainApp() {
               "acm_nav_prev_rect",
               JSON.stringify({ left: currentTarget.offsetLeft, width: currentTarget.offsetWidth })
             );
-          } catch (e) {}
+          } catch (e) { }
         });
       });
 
@@ -934,7 +951,7 @@ function initMainApp() {
       const bodyText = post.body || post.content || post.description || post.details || `<p class="text-white">${post.summary || titleText}</p>`;
       const refText = post.ref || post.reference || `VNIT/ACM/2026/NOTICE-${post.id || index + 1}`;
       const categoryText = post.category || post.type || 'NOTICE';
-      
+
       noticeModalData[dispatchId] = {
         ref: refText,
         title: titleText,
@@ -945,7 +962,7 @@ function initMainApp() {
       if (!dateStr && post.created_at) {
         try {
           dateStr = new Date(post.created_at).toLocaleDateString('en-US', { month: 'short', day: '2-digit', year: 'numeric' }).toUpperCase();
-        } catch(e) {
+        } catch (e) {
           dateStr = 'RECENT';
         }
       }
@@ -1059,6 +1076,296 @@ function initMainApp() {
       if (regFormState) regFormState.classList.add("hidden");
       if (regSuccessState) regSuccessState.classList.remove("hidden");
     });
+  }
+
+  // ==========================================
+  // 10. UNIFIED SCROLLABLE SECTIONS (MOBILE & LAPTOP/DESKTOP)
+  // ==========================================
+  {
+    const mobilePages = [
+      { key: "about", href: "about.html" },
+      { key: "impact", href: "impact.html" },
+      { key: "domains", href: "domains.html" },
+      { key: "events", href: "events.html" },
+      { key: "projects", href: "projects.html" },
+      { key: "team", href: "team.html" }
+    ];
+
+    const pageName = (window.location.pathname.split("/").pop() || "index.html").toLowerCase();
+    const isHomePage = pageName === "" || pageName === "index.html";
+    const mainEl = document.querySelector("main");
+
+    if (isHomePage) {
+      const navEntries = performance.getEntriesByType && performance.getEntriesByType("navigation");
+      const isReload = navEntries && navEntries[0] && navEntries[0].type === "reload";
+      if (isReload) {
+        if ("scrollRestoration" in history) {
+          history.scrollRestoration = "manual";
+        }
+        if (window.location.hash) {
+          history.replaceState(null, "", window.location.pathname + window.location.search);
+        }
+        window.scrollTo(0, 0);
+      }
+    }
+
+    const initMobileTeamFilter = (scope) => {
+      const root = scope || document;
+      const filterWrap = root.querySelector(".mobile-team-filter");
+      if (!filterWrap) return;
+
+      const filterBtn = filterWrap.querySelector(".mobile-team-filter-btn");
+      const filterMenu = filterWrap.querySelector(".mobile-team-filter-menu");
+      const filterLabel = filterWrap.querySelector(".mobile-team-filter-label");
+      const filterChevron = filterWrap.querySelector(".mobile-team-filter-chevron");
+      const filterOpts = filterWrap.querySelectorAll(".mobile-team-filter-opt");
+      const teamCards = root.querySelectorAll("#team-cards-grid .team-card");
+
+      if (!filterBtn || !filterMenu) return;
+
+      const closeFilterMenu = () => {
+        filterMenu.classList.remove("scale-100", "opacity-100", "pointer-events-auto");
+        filterMenu.classList.add("scale-95", "opacity-0", "pointer-events-none");
+        if (filterChevron) filterChevron.classList.remove("rotate-180");
+      };
+
+      const openFilterMenu = () => {
+        filterMenu.classList.remove("scale-95", "opacity-0", "pointer-events-none");
+        filterMenu.classList.add("scale-100", "opacity-100", "pointer-events-auto");
+        if (filterChevron) filterChevron.classList.add("rotate-180");
+      };
+
+      filterBtn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        const isOpen = filterMenu.classList.contains("opacity-100");
+        if (isOpen) closeFilterMenu();
+        else openFilterMenu();
+      });
+
+      filterOpts.forEach(opt => {
+        opt.addEventListener("click", () => {
+          const filter = opt.getAttribute("data-filter");
+          const label = opt.getAttribute("data-label") || opt.textContent.trim();
+
+          if (filterLabel) filterLabel.textContent = `Filter: ${label}`;
+          filterOpts.forEach(o => {
+            o.classList.remove("active", "bg-[#0ea5e9]", "text-white");
+            o.classList.add("text-slate-300");
+          });
+          opt.classList.add("active", "bg-[#0ea5e9]", "text-white");
+          opt.classList.remove("text-slate-300");
+
+          teamCards.forEach(card => {
+            card.style.display = filter === "all" || card.getAttribute("data-category") === filter ? "flex" : "none";
+          });
+
+          closeFilterMenu();
+        });
+      });
+
+      document.addEventListener("click", (e) => {
+        if (filterMenu.classList.contains("opacity-100") && !filterWrap.contains(e.target)) {
+          closeFilterMenu();
+        }
+      });
+    };
+
+    initMobileTeamFilter(document);
+
+    const smoothScrollToSection = (el) => {
+      if (!el) return;
+      const top = el.getBoundingClientRect().top + window.scrollY;
+      window.scrollTo({ top: Math.max(0, top), behavior: "smooth" });
+    };
+
+    const setActiveAllNavLinks = (href) => {
+      if (mobileMenuOverlay) {
+        mobileMenuOverlay.querySelectorAll("a").forEach(a => {
+          const aHref = (a.getAttribute("href") || "").toLowerCase();
+          if (aHref === href) {
+            a.classList.remove("text-slate-300", "text-white");
+            a.classList.add("text-[#0ea5e9]");
+          } else {
+            a.classList.remove("text-[#0ea5e9]", "text-white");
+            a.classList.add("text-slate-300");
+          }
+        });
+      }
+      if (setActiveDesktopNav) {
+        setActiveDesktopNav(href);
+      }
+    };
+
+    const bindUnifiedNavScroll = () => {
+      const navContainers = [mobileMenuOverlay, desktopNav].filter(Boolean);
+      navContainers.forEach(container => {
+        container.querySelectorAll("a").forEach(link => {
+          link.addEventListener("click", (e) => {
+            const href = (link.getAttribute("href") || "").toLowerCase();
+            const key = href === "index.html" ? "home" : href.replace(".html", "");
+            const targetId = key === "home" ? "mobile-sec-home" : `mobile-sec-${key}`;
+            const targetEl = document.getElementById(targetId);
+
+            if (targetEl) {
+              e.preventDefault();
+              setActiveAllNavLinks(href);
+              if (key === "home") {
+                window.scrollTo({ top: 0, behavior: "smooth" });
+              } else {
+                smoothScrollToSection(targetEl);
+              }
+            } else if (!isHomePage && (key === "home" || mobilePages.some(p => p.key === key))) {
+              e.preventDefault();
+              window.location.href = key === "home" ? "index.html" : `index.html#mobile-sec-${key}`;
+            }
+          });
+        });
+      });
+    };
+
+    if (isHomePage && mainEl) {
+      const heroEl = document.getElementById("hero-section");
+      if (heroEl && !document.getElementById("mobile-sec-home")) {
+        heroEl.id = "hero-section";
+        heroEl.setAttribute("data-mobile-sec", "index.html");
+        const homeAnchor = document.createElement("div");
+        homeAnchor.id = "mobile-sec-home";
+        mainEl.prepend(homeAnchor);
+      }
+
+      Promise.all(
+        mobilePages.map(page =>
+          fetch(page.href)
+            .then(res => (res.ok ? res.text() : ""))
+            .then(html => ({ page, html }))
+            .catch(() => ({ page, html: "" }))
+        )
+      ).then(results => {
+        const loadedCount = results.filter(r => r.html).length;
+        if (!loadedCount) return;
+
+        // Hide Home's duplicate teaser sections (About, Impact, Domains, Events) on mobile
+        // so Hero flows directly into About -> Impact -> Domains -> Events -> Projects -> Team
+        const homeSections = Array.from(mainEl.querySelectorAll(":scope > section"));
+        homeSections.forEach((sec, idx) => {
+          if (idx >= 1 && idx <= 4) {
+            sec.classList.add("mobile-home-duplicate");
+          }
+        });
+        const joinCtaSection = homeSections[5] || null;
+
+        const parser = new DOMParser();
+
+        results.forEach(({ page, html }) => {
+          if (!html || document.getElementById(`mobile-sec-${page.key}`)) return;
+          const doc = parser.parseFromString(html, "text/html");
+          const fetchedMain = doc.querySelector("main");
+          if (!fetchedMain) return;
+
+          const wrapper = document.createElement("div");
+          wrapper.id = `mobile-sec-${page.key}`;
+          wrapper.className = "mobile-unified-section";
+          wrapper.setAttribute("data-mobile-sec", page.href);
+          wrapper.innerHTML = fetchedMain.innerHTML;
+
+          // Hide redundant subpage CTA strips in the unified scroll view
+          wrapper.querySelectorAll("section").forEach(sec => {
+            const txt = sec.textContent || "";
+            if (txt.includes("NEXT STEPS") || txt.includes("Next steps") || txt.includes("EXPLORE MORE") || txt.includes("Stay involved")) {
+              sec.classList.add("mobile-home-duplicate");
+            }
+          });
+
+          mainEl.appendChild(wrapper);
+
+          // Re-observe reveal elements inside appended section
+          wrapper.querySelectorAll(".reveal, .reveal-left, .reveal-right, .reveal-up, .reveal-scale").forEach(el => {
+            if ("IntersectionObserver" in window && typeof revealObserver !== "undefined") {
+              revealObserver.observe(el);
+            } else {
+              el.classList.add("visible");
+            }
+          });
+
+          // Re-observe stat counters inside appended section
+          wrapper.querySelectorAll(".stat-counter").forEach(c => {
+            if (typeof counterObserver !== "undefined") {
+              counterObserver.observe(c);
+            } else {
+              c.textContent = c.getAttribute("data-target") || c.textContent;
+            }
+          });
+
+          // Bind contact drawer triggers inside appended section
+          wrapper.querySelectorAll(".contact-trigger").forEach(trigger => {
+            trigger.addEventListener("click", openContact);
+          });
+
+          // Bind Team desktop tabs & mobile pop-out filter if present
+          initMobileTeamFilter(wrapper);
+          const teamTabBtns = wrapper.querySelectorAll(".team-tab-btn");
+          const teamCards = wrapper.querySelectorAll("#team-cards-grid .team-card");
+          if (teamTabBtns.length && teamCards.length) {
+            teamTabBtns.forEach(btn => {
+              btn.addEventListener("click", () => {
+                teamTabBtns.forEach(b => {
+                  b.classList.remove("active", "bg-[#0ea5e9]", "text-white", "shadow-md", "shadow-[#0ea5e9]/20");
+                  b.classList.add("text-slate-400", "hover:text-white", "hover:bg-slate-800/60");
+                });
+                btn.classList.add("active", "bg-[#0ea5e9]", "text-white", "shadow-md", "shadow-[#0ea5e9]/20");
+                btn.classList.remove("text-slate-400", "hover:text-white", "hover:bg-slate-800/60");
+
+                const filter = btn.getAttribute("data-filter");
+                teamCards.forEach(card => {
+                  if (filter === "all" || card.getAttribute("data-category") === filter) {
+                    card.style.display = "flex";
+                    setTimeout(() => { card.style.opacity = "1"; card.style.transform = "translateY(0)"; }, 50);
+                  } else {
+                    card.style.opacity = "0";
+                    card.style.transform = "translateY(15px)";
+                    setTimeout(() => { card.style.display = "none"; }, 200);
+                  }
+                });
+              });
+            });
+          }
+        });
+
+        // Move Join Us CTA to the bottom after Team
+        if (joinCtaSection) {
+          mainEl.appendChild(joinCtaSection);
+        }
+
+        // Scroll-spy for desktop & mobile nav active highlight
+        if ("IntersectionObserver" in window) {
+          const secTargets = [
+            document.getElementById("hero-section"),
+            ...document.querySelectorAll(".mobile-unified-section")
+          ].filter(Boolean);
+
+          const spy = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+              if (entry.isIntersecting) {
+                const secHref = entry.target.getAttribute("data-mobile-sec");
+                if (secHref) setActiveAllNavLinks(secHref);
+              }
+            });
+          }, { rootMargin: "-40% 0px -50% 0px" });
+
+          secTargets.forEach(sec => spy.observe(sec));
+        }
+
+        // Handle hash navigation from subpages
+        if (window.location.hash && window.location.hash.startsWith("#mobile-sec-")) {
+          const hashTarget = document.querySelector(window.location.hash);
+          if (hashTarget) {
+            setTimeout(() => smoothScrollToSection(hashTarget), 150);
+          }
+        }
+      });
+    }
+
+    bindUnifiedNavScroll();
   }
 }
 
