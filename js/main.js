@@ -138,79 +138,31 @@ function initMainApp() {
   }
 
   // ==========================================
-  // 3. CONTACT DRAWER STATE
+  // 3. CONTACT SCROLL TO FOOTER (Connect Links)
   // ==========================================
-  const contactPanel = document.querySelector(".contact-panel");
-  const contactBackdrop = document.querySelector(".contact-backdrop");
-  const contactTriggers = document.querySelectorAll(".contact-trigger");
-  const contactCloses = document.querySelectorAll(".contact-close");
-  const contactForm = document.querySelector(".contact-form");
-  const formStateDiv = document.getElementById("contact-form-state");
-  const successStateDiv = document.getElementById("contact-success-state");
-
   const openContact = () => {
-    if (contactPanel && contactBackdrop) {
-      // Close mobile menu if open
-      if (mobileMenuOverlay && mobileMenuOverlay.classList.contains("opacity-100")) {
-        mobileMenuOverlay.classList.remove("opacity-100", "pointer-events-auto", "scale-100", "translate-y-0", "is-open");
-        mobileMenuOverlay.classList.add("opacity-0", "pointer-events-none", "scale-90", "-translate-y-2");
-        hamburgerLines[0].classList.remove("rotate-45", "translate-y-[7px]");
-        hamburgerLines[1].classList.remove("opacity-0");
-        hamburgerLines[2].classList.remove("-rotate-45", "-translate-y-[7px]");
-      }
+    // Close mobile menu if open
+    if (mobileMenuOverlay && mobileMenuOverlay.classList.contains("opacity-100")) {
+      mobileMenuOverlay.classList.remove("opacity-100", "pointer-events-auto", "scale-100", "translate-y-0", "is-open");
+      mobileMenuOverlay.classList.add("opacity-0", "pointer-events-none", "scale-90", "-translate-y-2");
+      hamburgerLines[0].classList.remove("rotate-45", "translate-y-[7px]");
+      hamburgerLines[1].classList.remove("opacity-0");
+      hamburgerLines[2].classList.remove("-rotate-45", "-translate-y-[7px]");
+    }
 
-      contactPanel.classList.remove("translate-x-full");
-      contactPanel.classList.add("translate-x-0");
-      contactPanel.setAttribute("aria-hidden", "false");
-      contactBackdrop.classList.remove("opacity-0", "pointer-events-none");
-      contactBackdrop.classList.add("opacity-100", "pointer-events-auto");
-      document.body.style.overflow = "hidden";
+    const footer = document.querySelector("footer");
+    if (footer) {
+      const top = footer.getBoundingClientRect().top + window.scrollY - 60;
+      window.scrollTo({ top: Math.max(0, top), behavior: "smooth" });
     }
   };
 
-  const closeContact = () => {
-    if (contactPanel && contactBackdrop) {
-      contactPanel.classList.remove("translate-x-0");
-      contactPanel.classList.add("translate-x-full");
-      contactPanel.setAttribute("aria-hidden", "true");
-      contactBackdrop.classList.remove("opacity-100", "pointer-events-auto");
-      contactBackdrop.classList.add("opacity-0", "pointer-events-none");
-      document.body.style.overflow = "";
-
-      // Reset form view after slide animation finishes
-      setTimeout(() => {
-        if (formStateDiv && successStateDiv) {
-          formStateDiv.classList.remove("hidden");
-          successStateDiv.classList.add("hidden");
-        }
-        if (contactForm) {
-          contactForm.reset();
-        }
-      }, 500);
-    }
-  };
-
-  contactTriggers.forEach(btn => btn.addEventListener("click", openContact));
-  contactCloses.forEach(btn => btn.addEventListener("click", closeContact));
-  if (contactBackdrop) {
-    contactBackdrop.addEventListener("click", closeContact);
-  }
-
-  document.addEventListener("keydown", (e) => {
-    if (e.key === "Escape" && contactPanel && contactPanel.classList.contains("translate-x-0")) {
-      closeContact();
+  document.addEventListener("click", (e) => {
+    if (e.target.closest(".contact-trigger")) {
+      e.preventDefault();
+      openContact();
     }
   });
-
-  if (contactForm) {
-    contactForm.addEventListener("submit", (e) => {
-      e.preventDefault();
-      if (formStateDiv && successStateDiv) {
-        formStateDiv.classList.add("hidden");
-        successStateDiv.classList.remove("hidden");
-      }
-    });
-  }
 
   // ==========================================
   // 4. INTERSECTION OBSERVER & FALLBACK FOR REVEALS
@@ -630,96 +582,101 @@ function initMainApp() {
   // ==========================================
   // 10. OFFICIAL BULLETIN BOARD INTERACTIVITY & SUPABASE INTEGRATION
   // ==========================================
-  const SUPABASE_URL = 'https://wntzbdhdjdyixvxzpdgf.supabase.co';
-  const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6IndudHpiZGhkamR5aXh2eHpwZGdmIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTA4NjkwNzUsImV4cCI6MjEwNjQ0NTA3NX0.eDaDYSUndKFTy2GuVMKv3GoJWgsf2947bNnfi0LtFt8';
+  function initBulletinSection() {
+    const SUPABASE_URL = 'https://wntzbdhdjdyixvxzpdgf.supabase.co';
+    const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6IndudHpiZGhkamR5aXh2eHpwZGdmIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTA4NjkwNzUsImV4cCI6MjEwNjQ0NTA3NX0.eDaDYSUndKFTy2GuVMKv3GoJWgsf2947bNnfi0LtFt8';
 
-  let db = null;
-  if (typeof supabase !== 'undefined' && supabase.createClient) {
-    try {
-      db = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
-    } catch (e) {
-      console.warn('Supabase initialization:', e);
+    const pointwiseContainer = document.getElementById("bulletin-pointwise-container");
+    const cardsContainer = document.getElementById("bulletin-cards-container");
+    if (!pointwiseContainer && !cardsContainer) return;
+    if (pointwiseContainer && pointwiseContainer.dataset.bulletinInit === "1") return;
+    if (pointwiseContainer) pointwiseContainer.dataset.bulletinInit = "1";
+
+    let db = null;
+    if (typeof supabase !== 'undefined' && supabase.createClient) {
+      try {
+        db = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+      } catch (e) {
+        console.warn('Supabase initialization:', e);
+      }
     }
-  }
 
-  const bulletinFilterBtns = document.querySelectorAll(".bulletin-filter-btn");
-  const bulletinCards = document.querySelectorAll(".bulletin-card");
-  let bulletinPointItems = document.querySelectorAll(".bulletin-point-item");
-  const bulletinSearchInput = document.getElementById("bulletin-search-input");
-  const bulletinViewBtns = document.querySelectorAll(".bulletin-view-btn");
-  const pointwiseContainer = document.getElementById("bulletin-pointwise-container");
-  const cardsContainer = document.getElementById("bulletin-cards-container");
+    const bulletinFilterBtns = document.querySelectorAll(".bulletin-filter-btn");
+    const bulletinCards = document.querySelectorAll(".bulletin-card");
+    let bulletinPointItems = document.querySelectorAll(".bulletin-point-item");
+    const bulletinSearchInput = document.getElementById("bulletin-search-input");
+    const bulletinViewBtns = document.querySelectorAll(".bulletin-view-btn");
 
-  let activeCategory = "ALL";
-  let searchQuery = "";
+    let activeCategory = "ALL";
+    let searchQuery = "";
 
-  // View Switcher (Point-Wise Headlines vs Cards)
-  bulletinViewBtns.forEach(btn => {
-    btn.addEventListener("click", () => {
-      bulletinViewBtns.forEach(b => {
-        b.classList.remove("active", "bg-[#0ea5e9]", "text-white");
-        b.classList.add("text-slate-400", "border-[#1e293b]");
+    // View Switcher (Point-Wise Headlines vs Cards)
+    bulletinViewBtns.forEach(btn => {
+      btn.addEventListener("click", () => {
+        bulletinViewBtns.forEach(b => {
+          b.classList.remove("active", "bg-[#0ea5e9]", "text-white");
+          b.classList.add("text-slate-400", "border-[#1e293b]");
+        });
+        btn.classList.add("active", "bg-[#0ea5e9]", "text-white");
+        btn.classList.remove("text-slate-400", "border-[#1e293b]");
+
+        const viewMode = btn.getAttribute("data-view");
+        if (viewMode === "pointwise") {
+          if (pointwiseContainer) pointwiseContainer.classList.remove("hidden");
+          if (cardsContainer) cardsContainer.classList.add("hidden");
+        } else {
+          if (pointwiseContainer) pointwiseContainer.classList.add("hidden");
+          if (cardsContainer) cardsContainer.classList.remove("hidden");
+        }
       });
-      btn.classList.add("active", "bg-[#0ea5e9]", "text-white");
-      btn.classList.remove("text-slate-400", "border-[#1e293b]");
-
-      const viewMode = btn.getAttribute("data-view");
-      if (viewMode === "pointwise") {
-        if (pointwiseContainer) pointwiseContainer.classList.remove("hidden");
-        if (cardsContainer) cardsContainer.classList.add("hidden");
-      } else {
-        if (pointwiseContainer) pointwiseContainer.classList.add("hidden");
-        if (cardsContainer) cardsContainer.classList.remove("hidden");
-      }
     });
-  });
 
-  function filterBulletinItems() {
-    const currentPointItems = document.querySelectorAll(".bulletin-point-item");
-    const allItems = [...bulletinCards, ...currentPointItems];
-    allItems.forEach(item => {
-      const cat = item.getAttribute("data-category") || "";
-      const title = (item.getAttribute("data-title") || "").toLowerCase();
-      const text = item.textContent.toLowerCase();
+    function filterBulletinItems() {
+      const currentPointItems = document.querySelectorAll(".bulletin-point-item");
+      const allItems = [...bulletinCards, ...currentPointItems];
+      allItems.forEach(item => {
+        const cat = item.getAttribute("data-category") || "";
+        const title = (item.getAttribute("data-title") || "").toLowerCase();
+        const text = item.textContent.toLowerCase();
 
-      const matchesCat = (activeCategory === "ALL" || cat === activeCategory);
-      const matchesSearch = !searchQuery || title.includes(searchQuery) || text.includes(searchQuery);
+        const matchesCat = (activeCategory === "ALL" || cat === activeCategory);
+        const matchesSearch = !searchQuery || title.includes(searchQuery) || text.includes(searchQuery);
 
-      if (matchesCat && matchesSearch) {
-        item.style.display = "flex";
-      } else {
-        item.style.display = "none";
-      }
-    });
-  }
-
-  bulletinFilterBtns.forEach(btn => {
-    btn.addEventListener("click", () => {
-      bulletinFilterBtns.forEach(b => {
-        b.classList.remove("active", "bg-[#1e293b]", "text-white", "border-[#0ea5e9]/40");
-        b.classList.add("text-slate-400", "border-[#1e293b]");
+        if (matchesCat && matchesSearch) {
+          item.style.display = "flex";
+        } else {
+          item.style.display = "none";
+        }
       });
-      btn.classList.add("active", "bg-[#1e293b]", "text-white", "border-[#0ea5e9]/40");
-      btn.classList.remove("text-slate-400", "border-[#1e293b]");
+    }
 
-      activeCategory = btn.getAttribute("data-bulletin-cat") || "ALL";
-      filterBulletinItems();
+    bulletinFilterBtns.forEach(btn => {
+      btn.addEventListener("click", () => {
+        bulletinFilterBtns.forEach(b => {
+          b.classList.remove("active", "bg-[#1e293b]", "text-white", "border-[#0ea5e9]/40");
+          b.classList.add("text-slate-400", "border-[#1e293b]");
+        });
+        btn.classList.add("active", "bg-[#1e293b]", "text-white", "border-[#0ea5e9]/40");
+        btn.classList.remove("text-slate-400", "border-[#1e293b]");
+
+        activeCategory = btn.getAttribute("data-bulletin-cat") || "ALL";
+        filterBulletinItems();
+      });
     });
-  });
 
-  if (bulletinSearchInput) {
-    bulletinSearchInput.addEventListener("input", (e) => {
-      searchQuery = e.target.value.toLowerCase().trim();
-      filterBulletinItems();
-    });
-  }
+    if (bulletinSearchInput) {
+      bulletinSearchInput.addEventListener("input", (e) => {
+        searchQuery = e.target.value.toLowerCase().trim();
+        filterBulletinItems();
+      });
+    }
 
-  // Bulletin Notice Modal & Full Detail Dispatch Data
-  const noticeModalData = {
-    "insomnia-2026": {
-      ref: "VNIT/ACM/2026/DISPATCH-001",
-      title: "INSOMNIA 2026 — 36-HOUR NATIONAL HACKATHON",
-      body: `
+    // Bulletin Notice Modal & Full Detail Dispatch Data
+    const noticeModalData = {
+      "insomnia-2026": {
+        ref: "VNIT/ACM/2026/DISPATCH-001",
+        title: "INSOMNIA 2026 — 36-HOUR NATIONAL HACKATHON",
+        body: `
         <div class="space-y-5">
           <div class="p-4 rounded-xl bg-[#080d1a] border border-[#1e293b] flex flex-wrap items-center justify-between gap-4 font-mono text-xs">
             <div>
@@ -755,11 +712,11 @@ function initMainApp() {
           </div>
         </div>
       `
-    },
-    "llm-bootcamp-2026": {
-      ref: "VNIT/ACM/2026/DISPATCH-002",
-      title: "BUILDING SCALABLE LLM AGENTS BOOTCAMP",
-      body: `
+      },
+      "llm-bootcamp-2026": {
+        ref: "VNIT/ACM/2026/DISPATCH-002",
+        title: "BUILDING SCALABLE LLM AGENTS BOOTCAMP",
+        body: `
         <div class="space-y-5">
           <div class="p-4 rounded-xl bg-[#080d1a] border border-[#1e293b] flex flex-wrap items-center justify-between gap-4 font-mono text-xs">
             <div>
@@ -792,11 +749,11 @@ function initMainApp() {
           </div>
         </div>
       `
-    },
-    "algostrike-2026": {
-      ref: "VNIT/ACM/2026/DISPATCH-003",
-      title: "ALGOSTRIKE V4.0 — INTER-COLLEGE CP CONTEST",
-      body: `
+      },
+      "algostrike-2026": {
+        ref: "VNIT/ACM/2026/DISPATCH-003",
+        title: "ALGOSTRIKE V4.0 — INTER-COLLEGE CP CONTEST",
+        body: `
         <div class="space-y-5">
           <div class="p-4 rounded-xl bg-[#080d1a] border border-[#1e293b] flex flex-wrap items-center justify-between gap-4 font-mono text-xs">
             <div>
@@ -820,11 +777,11 @@ function initMainApp() {
           </div>
         </div>
       `
-    },
-    "ossmop-2026": {
-      ref: "VNIT/ACM/2026/DISPATCH-004",
-      title: "ACM OPEN SOURCE MENTORSHIP PROGRAM (OSMoP)",
-      body: `
+      },
+      "ossmop-2026": {
+        ref: "VNIT/ACM/2026/DISPATCH-004",
+        title: "ACM OPEN SOURCE MENTORSHIP PROGRAM (OSMoP)",
+        body: `
         <div class="space-y-5">
           <div class="p-4 rounded-xl bg-[#080d1a] border border-[#1e293b] flex flex-wrap items-center justify-between gap-4 font-mono text-xs">
             <div>
@@ -844,11 +801,11 @@ function initMainApp() {
           </div>
         </div>
       `
-    },
-    "cybersec-2026": {
-      ref: "VNIT/ACM/2026/DISPATCH-005",
-      title: "CYBERSECURITY & ZERO-TRUST ARCHITECTURE SYMPOSIUM",
-      body: `
+      },
+      "cybersec-2026": {
+        ref: "VNIT/ACM/2026/DISPATCH-005",
+        title: "CYBERSECURITY & ZERO-TRUST ARCHITECTURE SYMPOSIUM",
+        body: `
         <div class="space-y-5">
           <div class="p-4 rounded-xl bg-[#080d1a] border border-[#1e293b] flex flex-wrap items-center justify-between gap-4 font-mono text-xs">
             <div>
@@ -868,11 +825,11 @@ function initMainApp() {
           </div>
         </div>
       `
-    },
-    "cloud-devops-2027": {
-      ref: "VNIT/ACM/2027/DISPATCH-006",
-      title: "CLOUD DEVOPS & KUBERNETES HANDS-ON BOOTCAMP",
-      body: `
+      },
+      "cloud-devops-2027": {
+        ref: "VNIT/ACM/2027/DISPATCH-006",
+        title: "CLOUD DEVOPS & KUBERNETES HANDS-ON BOOTCAMP",
+        body: `
         <div class="space-y-5">
           <div class="p-4 rounded-xl bg-[#080d1a] border border-[#1e293b] flex flex-wrap items-center justify-between gap-4 font-mono text-xs">
             <div>
@@ -892,128 +849,128 @@ function initMainApp() {
           </div>
         </div>
       `
-    }
-  };
-
-  // Notice Modal Triggers
-  const noticeModal = document.getElementById("bulletin-notice-modal");
-  const noticeModalTitle = document.getElementById("notice-modal-title");
-  const noticeModalBody = document.getElementById("notice-modal-body");
-  const noticeModalRef = document.getElementById("notice-modal-ref");
-  const noticeModalClose = document.getElementById("notice-modal-close");
-  const noticeModalCloseBtn = document.getElementById("notice-modal-close-btn");
-  const noticeModalProceedBtn = document.getElementById("notice-modal-proceed-btn");
-  const noticeModalTriggers = document.querySelectorAll(".bulletin-modal-trigger");
-
-  let currentDispatchId = "";
-
-  function openNoticeModal(id) {
-    if (!noticeModal) return;
-    const data = noticeModalData[id] || {
-      ref: "VNIT/ACM/2026/DISPATCH",
-      title: "OFFICIAL NOTICE",
-      body: "<p>Notice content brief preview.</p>"
+      }
     };
 
-    currentDispatchId = id;
-    if (noticeModalTitle) noticeModalTitle.textContent = data.title;
-    if (noticeModalBody) noticeModalBody.innerHTML = data.body;
-    if (noticeModalRef) noticeModalRef.textContent = "REF: " + data.ref;
+    // Notice Modal Triggers
+    const noticeModal = document.getElementById("bulletin-notice-modal");
+    const noticeModalTitle = document.getElementById("notice-modal-title");
+    const noticeModalBody = document.getElementById("notice-modal-body");
+    const noticeModalRef = document.getElementById("notice-modal-ref");
+    const noticeModalClose = document.getElementById("notice-modal-close");
+    const noticeModalCloseBtn = document.getElementById("notice-modal-close-btn");
+    const noticeModalProceedBtn = document.getElementById("notice-modal-proceed-btn");
+    const noticeModalTriggers = document.querySelectorAll(".bulletin-modal-trigger");
 
-    noticeModal.classList.remove("opacity-0", "pointer-events-none");
-    noticeModal.classList.add("opacity-100", "pointer-events-auto");
-    noticeModal.setAttribute("aria-hidden", "false");
-    document.body.style.overflow = "hidden";
-  }
+    let currentDispatchId = "";
 
-  function closeNoticeModal() {
-    if (!noticeModal) return;
-    noticeModal.classList.remove("opacity-100", "pointer-events-auto");
-    noticeModal.classList.add("opacity-0", "pointer-events-none");
-    noticeModal.setAttribute("aria-hidden", "true");
-    document.body.style.overflow = "";
-  }
-
-  noticeModalTriggers.forEach(btn => {
-    btn.addEventListener("click", (e) => {
-      e.stopPropagation();
-      const dispatchId = btn.getAttribute("data-dispatch-id");
-      if (dispatchId) openNoticeModal(dispatchId);
-    });
-  });
-
-  if (noticeModalClose) noticeModalClose.addEventListener("click", closeNoticeModal);
-  if (noticeModalCloseBtn) noticeModalCloseBtn.addEventListener("click", closeNoticeModal);
-  if (noticeModal) {
-    noticeModal.addEventListener("click", (e) => {
-      if (e.target === noticeModal) closeNoticeModal();
-    });
-  }
-
-  // Supabase Fetch & Dynamic Bulletin Board Rendering
-  async function loadBulletin() {
-    if (!db) return;
-    try {
-      let res = await db
-        .from('bulletin_posts')
-        .select('*')
-        .order('is_pinned', { ascending: false })
-        .order('created_at', { ascending: false });
-
-      if (res.error) {
-        console.warn('Primary query order failed, trying simple select:', res.error.message);
-        res = await db.from('bulletin_posts').select('*');
-      }
-
-      if (res.error) {
-        console.error('Error loading posts from Supabase:', res.error);
-        return;
-      }
-
-      console.log('Bulletin posts from Supabase:', res.data);
-      if (res.data && res.data.length > 0) {
-        renderSupabasePosts(res.data);
-      }
-    } catch (err) {
-      console.error('Supabase fetch exception:', err);
-    }
-  }
-
-  function renderSupabasePosts(posts) {
-    if (!pointwiseContainer) return;
-
-    pointwiseContainer.innerHTML = '';
-
-    posts.forEach((post, index) => {
-      const dispatchId = post.slug || post.dispatch_id || `supabase-notice-${post.id || index}`;
-      const titleText = post.title || post.headline || 'OFFICIAL BULLETIN ANNOUNCEMENT';
-      const bodyText = post.body || post.content || post.description || post.details || `<p class="text-white">${post.summary || titleText}</p>`;
-      const refText = post.ref || post.reference || `VNIT/ACM/2026/NOTICE-${post.id || index + 1}`;
-      const categoryText = post.category || post.type || 'NOTICE';
-
-      noticeModalData[dispatchId] = {
-        ref: refText,
-        title: titleText,
-        body: typeof bodyText === 'string' && bodyText.includes('<') ? bodyText : `<div class="space-y-4 font-mono text-sm text-white leading-relaxed"><p>${bodyText}</p></div>`
+    function openNoticeModal(id) {
+      if (!noticeModal) return;
+      const data = noticeModalData[id] || {
+        ref: "VNIT/ACM/2026/DISPATCH",
+        title: "OFFICIAL NOTICE",
+        body: "<p>Notice content brief preview.</p>"
       };
 
-      let dateStr = post.date_text || post.date || post.event_date;
-      if (!dateStr && post.created_at) {
-        try {
-          dateStr = new Date(post.created_at).toLocaleDateString('en-US', { month: 'short', day: '2-digit', year: 'numeric' }).toUpperCase();
-        } catch (e) {
-          dateStr = 'RECENT';
+      currentDispatchId = id;
+      if (noticeModalTitle) noticeModalTitle.textContent = data.title;
+      if (noticeModalBody) noticeModalBody.innerHTML = data.body;
+      if (noticeModalRef) noticeModalRef.textContent = "REF: " + data.ref;
+
+      noticeModal.classList.remove("opacity-0", "pointer-events-none");
+      noticeModal.classList.add("opacity-100", "pointer-events-auto");
+      noticeModal.setAttribute("aria-hidden", "false");
+      document.body.style.overflow = "hidden";
+    }
+
+    function closeNoticeModal() {
+      if (!noticeModal) return;
+      noticeModal.classList.remove("opacity-100", "pointer-events-auto");
+      noticeModal.classList.add("opacity-0", "pointer-events-none");
+      noticeModal.setAttribute("aria-hidden", "true");
+      document.body.style.overflow = "";
+    }
+
+    noticeModalTriggers.forEach(btn => {
+      btn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        const dispatchId = btn.getAttribute("data-dispatch-id");
+        if (dispatchId) openNoticeModal(dispatchId);
+      });
+    });
+
+    if (noticeModalClose) noticeModalClose.addEventListener("click", closeNoticeModal);
+    if (noticeModalCloseBtn) noticeModalCloseBtn.addEventListener("click", closeNoticeModal);
+    if (noticeModal) {
+      noticeModal.addEventListener("click", (e) => {
+        if (e.target === noticeModal) closeNoticeModal();
+      });
+    }
+
+    // Supabase Fetch & Dynamic Bulletin Board Rendering
+    async function loadBulletin() {
+      if (!db) return;
+      try {
+        let res = await db
+          .from('bulletin_posts')
+          .select('*')
+          .order('is_pinned', { ascending: false })
+          .order('created_at', { ascending: false });
+
+        if (res.error) {
+          console.warn('Primary query order failed, trying simple select:', res.error.message);
+          res = await db.from('bulletin_posts').select('*');
         }
+
+        if (res.error) {
+          console.error('Error loading posts from Supabase:', res.error);
+          return;
+        }
+
+        console.log('Bulletin posts from Supabase:', res.data);
+        if (res.data && res.data.length > 0) {
+          renderSupabasePosts(res.data);
+        }
+      } catch (err) {
+        console.error('Supabase fetch exception:', err);
       }
-      if (!dateStr) dateStr = 'RECENT';
+    }
 
-      const itemEl = document.createElement('div');
-      itemEl.className = 'bulletin-point-item visible group bg-[#0d1424]/70 hover:bg-[#0d1424] border border-[#1e293b] hover:border-[#0ea5e9]/50 rounded-xl px-6 py-4 transition-all duration-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3 cursor-pointer bulletin-modal-trigger shadow-md';
-      itemEl.setAttribute('data-category', categoryText.toUpperCase());
-      itemEl.setAttribute('data-title', titleText.toUpperCase());
-      itemEl.setAttribute('data-dispatch-id', dispatchId);
+    function renderSupabasePosts(posts) {
+      if (!pointwiseContainer) return;
 
-      itemEl.innerHTML = `
+      pointwiseContainer.innerHTML = '';
+
+      posts.forEach((post, index) => {
+        const dispatchId = post.slug || post.dispatch_id || `supabase-notice-${post.id || index}`;
+        const titleText = post.title || post.headline || 'OFFICIAL BULLETIN ANNOUNCEMENT';
+        const bodyText = post.body || post.content || post.description || post.details || `<p class="text-white">${post.summary || titleText}</p>`;
+        const refText = post.ref || post.reference || `VNIT/ACM/2026/NOTICE-${post.id || index + 1}`;
+        const categoryText = post.category || post.type || 'NOTICE';
+
+        noticeModalData[dispatchId] = {
+          ref: refText,
+          title: titleText,
+          body: typeof bodyText === 'string' && bodyText.includes('<') ? bodyText : `<div class="space-y-4 font-mono text-sm text-white leading-relaxed"><p>${bodyText}</p></div>`
+        };
+
+        let dateStr = post.date_text || post.date || post.event_date;
+        if (!dateStr && post.created_at) {
+          try {
+            dateStr = new Date(post.created_at).toLocaleDateString('en-US', { month: 'short', day: '2-digit', year: 'numeric' }).toUpperCase();
+          } catch (e) {
+            dateStr = 'RECENT';
+          }
+        }
+        if (!dateStr) dateStr = 'RECENT';
+
+        const itemEl = document.createElement('div');
+        itemEl.className = 'bulletin-point-item visible group bg-[#0d1424]/70 hover:bg-[#0d1424] border border-[#1e293b] hover:border-[#0ea5e9]/50 rounded-xl px-6 py-4 transition-all duration-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3 cursor-pointer bulletin-modal-trigger shadow-md';
+        itemEl.setAttribute('data-category', categoryText.toUpperCase());
+        itemEl.setAttribute('data-title', titleText.toUpperCase());
+        itemEl.setAttribute('data-dispatch-id', dispatchId);
+
+        itemEl.innerHTML = `
         <div class="flex items-center gap-3.5 min-w-0">
           <span class="text-white text-xl leading-none font-bold select-none">•</span>
           <h3 class="text-base sm:text-lg font-medium text-white group-hover:text-[#0ea5e9] group-hover:underline transition-colors truncate">
@@ -1027,95 +984,98 @@ function initMainApp() {
         </div>
       `;
 
-      itemEl.addEventListener('click', (e) => {
-        e.preventDefault();
-        openNoticeModal(dispatchId);
+        itemEl.addEventListener('click', (e) => {
+          e.preventDefault();
+          openNoticeModal(dispatchId);
+        });
+
+        pointwiseContainer.appendChild(itemEl);
       });
 
-      pointwiseContainer.appendChild(itemEl);
-    });
+      filterBulletinItems();
+    }
 
-    filterBulletinItems();
-  }
-
-  loadBulletin();
+    loadBulletin();
 
 
-  // Registration Modal Triggers & Logic
-  const regModal = document.getElementById("bulletin-registration-modal");
-  const regModalEventTitle = document.getElementById("reg-modal-event-title");
-  const regEventNameInput = document.getElementById("reg-event-name");
-  const regModalClose = document.getElementById("reg-modal-close");
-  const regSuccessCloseBtn = document.getElementById("reg-success-close-btn");
-  const regForm = document.getElementById("bulletin-reg-form");
-  const regFormState = document.getElementById("reg-modal-form-state");
-  const regSuccessState = document.getElementById("reg-modal-success-state");
-  const regTicketRef = document.getElementById("reg-ticket-ref");
-  const regTriggers = document.querySelectorAll(".bulletin-register-trigger");
+    // Registration Modal Triggers & Logic
+    const regModal = document.getElementById("bulletin-registration-modal");
+    const regModalEventTitle = document.getElementById("reg-modal-event-title");
+    const regEventNameInput = document.getElementById("reg-event-name");
+    const regModalClose = document.getElementById("reg-modal-close");
+    const regSuccessCloseBtn = document.getElementById("reg-success-close-btn");
+    const regForm = document.getElementById("bulletin-reg-form");
+    const regFormState = document.getElementById("reg-modal-form-state");
+    const regSuccessState = document.getElementById("reg-modal-success-state");
+    const regTicketRef = document.getElementById("reg-ticket-ref");
+    const regTriggers = document.querySelectorAll(".bulletin-register-trigger");
 
-  function openRegModal(eventTitle) {
-    if (!regModal) return;
-    if (regModalEventTitle) regModalEventTitle.textContent = eventTitle || "EVENT REGISTRATION";
-    if (regEventNameInput) regEventNameInput.value = eventTitle || "ACM Official Event";
+    function openRegModal(eventTitle) {
+      if (!regModal) return;
+      if (regModalEventTitle) regModalEventTitle.textContent = eventTitle || "EVENT REGISTRATION";
+      if (regEventNameInput) regEventNameInput.value = eventTitle || "ACM Official Event";
 
-    if (regFormState) regFormState.classList.remove("hidden");
-    if (regSuccessState) regSuccessState.classList.add("hidden");
+      if (regFormState) regFormState.classList.remove("hidden");
+      if (regSuccessState) regSuccessState.classList.add("hidden");
 
-    regModal.classList.remove("opacity-0", "pointer-events-none");
-    regModal.classList.add("opacity-100", "pointer-events-auto");
-    regModal.setAttribute("aria-hidden", "false");
-    document.body.style.overflow = "hidden";
-  }
+      regModal.classList.remove("opacity-0", "pointer-events-none");
+      regModal.classList.add("opacity-100", "pointer-events-auto");
+      regModal.setAttribute("aria-hidden", "false");
+      document.body.style.overflow = "hidden";
+    }
 
-  function closeRegModal() {
-    if (!regModal) return;
-    regModal.classList.remove("opacity-100", "pointer-events-auto");
-    regModal.classList.add("opacity-0", "pointer-events-none");
-    regModal.setAttribute("aria-hidden", "true");
-    document.body.style.overflow = "";
+    function closeRegModal() {
+      if (!regModal) return;
+      regModal.classList.remove("opacity-100", "pointer-events-auto");
+      regModal.classList.add("opacity-0", "pointer-events-none");
+      regModal.setAttribute("aria-hidden", "true");
+      document.body.style.overflow = "";
 
-    setTimeout(() => {
-      if (regForm) regForm.reset();
-    }, 400);
-  }
-
-  regTriggers.forEach(btn => {
-    btn.addEventListener("click", (e) => {
-      e.stopPropagation();
-      const title = btn.getAttribute("data-event-title") || "ACM Official Event";
-      openRegModal(title);
-    });
-  });
-
-  if (noticeModalProceedBtn) {
-    noticeModalProceedBtn.addEventListener("click", () => {
-      const data = noticeModalData[currentDispatchId];
-      const title = data ? data.title : "ACM Event";
-      closeNoticeModal();
       setTimeout(() => {
+        if (regForm) regForm.reset();
+      }, 400);
+    }
+
+    regTriggers.forEach(btn => {
+      btn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        const title = btn.getAttribute("data-event-title") || "ACM Official Event";
         openRegModal(title);
-      }, 300);
+      });
     });
+
+    if (noticeModalProceedBtn) {
+      noticeModalProceedBtn.addEventListener("click", () => {
+        const data = noticeModalData[currentDispatchId];
+        const title = data ? data.title : "ACM Event";
+        closeNoticeModal();
+        setTimeout(() => {
+          openRegModal(title);
+        }, 300);
+      });
+    }
+
+    if (regModalClose) regModalClose.addEventListener("click", closeRegModal);
+    if (regSuccessCloseBtn) regSuccessCloseBtn.addEventListener("click", closeRegModal);
+    if (regModal) {
+      regModal.addEventListener("click", (e) => {
+        if (e.target === regModal) closeRegModal();
+      });
+    }
+
+    if (regForm) {
+      regForm.addEventListener("submit", (e) => {
+        e.preventDefault();
+        const randomNum = Math.floor(1000 + Math.random() * 9000);
+        if (regTicketRef) regTicketRef.textContent = "#ACM-2026-PASS-" + randomNum;
+
+        if (regFormState) regFormState.classList.add("hidden");
+        if (regSuccessState) regSuccessState.classList.remove("hidden");
+      });
+    }
   }
 
-  if (regModalClose) regModalClose.addEventListener("click", closeRegModal);
-  if (regSuccessCloseBtn) regSuccessCloseBtn.addEventListener("click", closeRegModal);
-  if (regModal) {
-    regModal.addEventListener("click", (e) => {
-      if (e.target === regModal) closeRegModal();
-    });
-  }
-
-  if (regForm) {
-    regForm.addEventListener("submit", (e) => {
-      e.preventDefault();
-      const randomNum = Math.floor(1000 + Math.random() * 9000);
-      if (regTicketRef) regTicketRef.textContent = "#ACM-2026-PASS-" + randomNum;
-
-      if (regFormState) regFormState.classList.add("hidden");
-      if (regSuccessState) regSuccessState.classList.remove("hidden");
-    });
-  }
+  initBulletinSection();
 
   // ==========================================
   // 10. UNIFIED SCROLLABLE SECTIONS (MOBILE & LAPTOP/DESKTOP)
@@ -1316,6 +1276,19 @@ function initMainApp() {
           });
 
           mainEl.appendChild(wrapper);
+
+          // Import Bulletin Notice & Registration Modals from events.html if needed
+          if (page.key === "events") {
+            ["bulletin-notice-modal", "bulletin-registration-modal"].forEach(modalId => {
+              if (!document.getElementById(modalId)) {
+                const modalEl = doc.getElementById(modalId);
+                if (modalEl) {
+                  document.body.appendChild(modalEl.cloneNode(true));
+                }
+              }
+            });
+            initBulletinSection();
+          }
 
           // Re-observe reveal elements inside appended section
           wrapper.querySelectorAll(".reveal, .reveal-left, .reveal-right, .reveal-up, .reveal-scale").forEach(el => {
