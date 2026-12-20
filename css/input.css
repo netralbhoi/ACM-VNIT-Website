@@ -392,7 +392,7 @@ body {
 
   html,
   body {
-    overflow-x: hidden;
+    overflow-x: clip;
     max-width: 100%;
   }
 
@@ -404,7 +404,16 @@ body {
   }
 
   main section {
-    overflow-x: hidden;
+    overflow-x: clip !important;
+    overflow-y: visible !important;
+  }
+
+  .reveal,
+  .reveal-left,
+  .reveal-right,
+  .reveal-up,
+  .reveal-scale {
+    transition-duration: 0.45s !important;
   }
 
   [style*="background-attachment: fixed"] {
@@ -457,7 +466,7 @@ body {
 
   #hero-section {
     min-height: 100vh !important;
-    min-height: 100dvh !important;
+    min-height: 100svh !important;
     display: flex !important;
     flex-direction: column !important;
     justify-content: space-between !important;

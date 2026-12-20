@@ -502,15 +502,52 @@ function initMainApp() {
   // ==========================================
   // 9. LIGHTBOX IMAGE MODAL
   // ==========================================
-  const imageModal = document.getElementById("image-modal");
-  const imageModalImg = document.getElementById("image-modal-img");
-  const imageModalTitle = document.getElementById("image-modal-title");
-  const imageModalDate = document.getElementById("image-modal-date");
-  const imageModalClose = document.getElementById("image-modal-close");
-  const viewPicButtons = document.querySelectorAll(".view-full-pic-btn");
+  const ensureImageModal = () => {
+    let imageModal = document.getElementById("image-modal");
+    if (!imageModal) {
+      imageModal = document.createElement("div");
+      imageModal.id = "image-modal";
+      imageModal.className = "fixed inset-0 z-[100] bg-black/90 backdrop-blur-md opacity-0 pointer-events-none transition-opacity duration-300 flex flex-col items-center justify-center p-4 sm:p-6 lg:p-10";
+      imageModal.setAttribute("aria-hidden", "true");
+      imageModal.innerHTML = `
+        <button id="image-modal-close"
+          class="absolute top-6 right-6 z-10 text-white/80 hover:text-white text-xs font-mono tracking-widest uppercase flex items-center gap-2 bg-white/10 hover:bg-white/20 border border-white/20 px-4 py-2 rounded-full transition-colors cursor-pointer"
+          aria-label="Close picture viewer">
+          <span>Close</span> ✕
+        </button>
+        <div class="relative max-w-5xl w-full max-h-[85vh] flex flex-col items-center justify-center">
+          <div class="relative overflow-hidden rounded-lg border border-white/15 bg-black/60 shadow-2xl max-h-[75vh] flex items-center justify-center">
+            <img id="image-modal-img" src="" alt="" class="max-h-[75vh] w-auto max-w-full object-contain mx-auto transition-transform duration-300">
+          </div>
+          <div class="mt-4 text-center">
+            <h4 id="image-modal-title" class="text-white font-bold text-lg tracking-wide uppercase font-mono"></h4>
+            <p id="image-modal-date" class="text-white/60 text-xs font-mono mt-1 tracking-widest uppercase"></p>
+          </div>
+        </div>
+      `;
+      document.body.appendChild(imageModal);
+    }
+
+    if (!imageModal.dataset.bound) {
+      imageModal.dataset.bound = "1";
+      const closeBtn = imageModal.querySelector("#image-modal-close");
+      if (closeBtn) closeBtn.addEventListener("click", closeImageModal);
+      imageModal.addEventListener("click", (e) => {
+        if (e.target === imageModal || e.target.classList.contains("backdrop-blur-md")) {
+          closeImageModal();
+        }
+      });
+    }
+    return imageModal;
+  };
 
   const openImageModal = (src, title, date) => {
+    const imageModal = ensureImageModal();
+    const imageModalImg = document.getElementById("image-modal-img");
+    const imageModalTitle = document.getElementById("image-modal-title");
+    const imageModalDate = document.getElementById("image-modal-date");
     if (!imageModal || !imageModalImg) return;
+
     imageModalImg.src = src;
     imageModalImg.alt = title || "Full picture";
     if (imageModalTitle) imageModalTitle.textContent = title || "";
@@ -523,7 +560,10 @@ function initMainApp() {
   };
 
   const closeImageModal = () => {
+    const imageModal = document.getElementById("image-modal");
+    const imageModalImg = document.getElementById("image-modal-img");
     if (!imageModal) return;
+
     imageModal.classList.remove("opacity-100", "pointer-events-auto");
     imageModal.classList.add("opacity-0", "pointer-events-none");
     imageModal.setAttribute("aria-hidden", "true");
@@ -534,29 +574,28 @@ function initMainApp() {
     }, 300);
   };
 
-  viewPicButtons.forEach(btn => {
-    btn.addEventListener("click", (e) => {
-      e.stopPropagation();
-      const src = btn.getAttribute("data-img-src");
-      const title = btn.getAttribute("data-img-title");
-      const date = btn.getAttribute("data-img-date");
-      if (src) {
-        openImageModal(src, title, date);
-      }
-    });
+  ensureImageModal();
+
+  document.addEventListener("click", (e) => {
+    const btn = e.target.closest(".view-full-pic-btn");
+    if (!btn) return;
+    e.stopPropagation();
+    const src = btn.getAttribute("data-img-src");
+    const title = btn.getAttribute("data-img-title");
+    const date = btn.getAttribute("data-img-date");
+    if (src) {
+      openImageModal(src, title, date);
+    }
   });
 
-  if (imageModalClose) {
-    imageModalClose.addEventListener("click", closeImageModal);
-  }
-
-  if (imageModal) {
-    imageModal.addEventListener("click", (e) => {
-      if (e.target === imageModal || e.target.classList.contains("backdrop-blur-md")) {
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape") {
+      const imageModal = document.getElementById("image-modal");
+      if (imageModal && imageModal.classList.contains("opacity-100")) {
         closeImageModal();
       }
-    });
-  }
+    }
+  });
 
   document.addEventListener("keydown", (e) => {
     if (e.key === "Escape" && imageModal && imageModal.classList.contains("opacity-100")) {
