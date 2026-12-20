@@ -394,6 +394,7 @@ body {
   body {
     overflow-x: clip;
     max-width: 100%;
+    overflow-anchor: none;
   }
 
   main,
@@ -403,9 +404,21 @@ body {
     max-width: 100%;
   }
 
-  main section {
+  main {
+    overflow-anchor: none;
+  }
+
+  main section:not(#hero-section) {
     overflow-x: clip !important;
     overflow-y: visible !important;
+  }
+
+  #hero-section {
+    overflow: hidden !important;
+  }
+
+  #hero-section > div[style*="background-image"] {
+    background-attachment: scroll !important;
   }
 
   .reveal,
