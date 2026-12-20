@@ -177,7 +177,7 @@
               <span class="w-2 h-2 rounded-full bg-white animate-pulse"></span>
               Upcoming Bulletin
             </a>
-            <a href="#events-filter-bar"
+            <a href="#events-archive"
               class="inline-block border-2 border-[#0ea5e9] text-[#0ea5e9] px-8 py-4 text-xs font-bold tracking-[0.15em] uppercase hover:bg-[#0ea5e9] hover:text-white transition-all duration-200 shadow-lg shadow-[#0ea5e9]/20 rounded-lg">
               Event Archive
             </a>
@@ -351,36 +351,8 @@
       </div>
     </section>
 
-    <!-- ═══════════════════════════════════════════ FILTER BAR (sticky) -->
-    <div class="sticky top-16 z-30 bg-[#080d1a]/98 backdrop-blur border-b border-[#1e293b]"
-      style="font-family: var(--font-display)">
-      <div class="max-w-[1400px] mx-auto px-6 lg:px-12 py-3 flex gap-2 overflow-x-auto" id="events-filter-bar">
-        <button
-          class="event-filter-btn shrink-0 px-4 py-1.5 text-xs font-mono uppercase tracking-[0.12em] transition-colors bg-[#0ea5e9] text-white rounded-lg shadow-sm shadow-[#0ea5e9]/20"
-          data-category="All">All</button>
-        <button
-          class="event-filter-btn shrink-0 px-4 py-1.5 text-xs font-mono uppercase tracking-[0.12em] transition-colors text-[--color-ink-muted] border border-[--color-border] hover:border-[#0ea5e9] hover:text-[#0ea5e9] rounded-lg"
-          data-category="Workshop">Workshop</button>
-        <button
-          class="event-filter-btn shrink-0 px-4 py-1.5 text-xs font-mono uppercase tracking-[0.12em] transition-colors text-[--color-ink-muted] border border-[--color-border] hover:border-[#0ea5e9] hover:text-[#0ea5e9] rounded-lg"
-          data-category="Hackathon">Hackathon</button>
-        <button
-          class="event-filter-btn shrink-0 px-4 py-1.5 text-xs font-mono uppercase tracking-[0.12em] transition-colors text-[--color-ink-muted] border border-[--color-border] hover:border-[#0ea5e9] hover:text-[#0ea5e9] rounded-lg"
-          data-category="Competition">Competition</button>
-        <button
-          class="event-filter-btn shrink-0 px-4 py-1.5 text-xs font-mono uppercase tracking-[0.12em] transition-colors text-[--color-ink-muted] border border-[--color-border] hover:border-[#0ea5e9] hover:text-[#0ea5e9] rounded-lg"
-          data-category="Bootcamp">Bootcamp</button>
-        <button
-          class="event-filter-btn shrink-0 px-4 py-1.5 text-xs font-mono uppercase tracking-[0.12em] transition-colors text-[--color-ink-muted] border border-[--color-border] hover:border-[#0ea5e9] hover:text-[#0ea5e9] rounded-lg"
-          data-category="Community">Community</button>
-        <button
-          class="event-filter-btn shrink-0 px-4 py-1.5 text-xs font-mono uppercase tracking-[0.12em] transition-colors text-[--color-ink-muted] border border-[--color-border] hover:border-[#0ea5e9] hover:text-[#0ea5e9] rounded-lg"
-          data-category="Mentorship">Mentorship</button>
-      </div>
-    </div>
-
     <!-- ═══════════════════════════════════════════ EVENT LIST -->
-    <section class="border-t border-[--color-border] py-0 bg-[--color-ground-alt]"
+    <section id="events-archive" class="border-t border-[--color-border] py-0 bg-[--color-ground-alt]"
       style="font-family: var(--font-display)">
       <div class="max-w-[1400px] mx-auto px-6 lg:px-12">
 
